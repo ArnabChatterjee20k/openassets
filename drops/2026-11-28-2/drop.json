@@ -1,0 +1,18 @@
+{
+  "date": "2026-11-28-2",
+  "theme": "Coldrun Deterministic Sim Kit",
+  "description": "Launch kit for Coldrun, a deterministic simulator that runs your system through millions of seeded fault scenarios and replays every bug exactly: dashboard icons, doodles, a snow-globe sandbox hero, feature cards, a launch banner, a fault-replay explainer and a code-freeze greeting.",
+  "palette": [
+    "#E9EEF1",
+    "#D3DDE3",
+    "#17242E",
+    "#2F6F8F",
+    "#A7C4D4",
+    "#E4572E"
+  ],
+  "direction": {
+    "palette": "Nordic Frost",
+    "fonts": "Disco night"
+  },
+  "idea": "Deterministic simulation environments to verify mission-critical software"
+}
