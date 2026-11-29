@@ -1,0 +1,18 @@
+{
+  "date": "2026-11-29",
+  "theme": "Fathom Read-Aloud Kit",
+  "description": "Launch kit for Fathom, a web studio and API that turns prompts and PDFs into natural narrated audio: app icons, a doodle pack, a read-aloud speaker pod hero, feature cards, a launch banner, an API announcement film, a launch countdown and an animated read-aloud engine.",
+  "palette": [
+    "#021B26",
+    "#06303F",
+    "#E6FFFA",
+    "#2EF2C4",
+    "#1B7FA6",
+    "#FF7A59"
+  ],
+  "direction": {
+    "palette": "Deep Sea",
+    "fonts": "Y2K tech"
+  },
+  "idea": "Turn prompts and PDFs into audio, on the web or via API"
+}
