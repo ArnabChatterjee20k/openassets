@@ -1,0 +1,18 @@
+{
+  "date": "2026-11-30",
+  "theme": "Kempt Self-Tidying Inbox Kit",
+  "description": "Launch kit for Kempt, a mail app that sorts itself as mail lands: in-app icons, a Memphis doodle pack, a 3D sorting tray, feature cards, a launch banner, a Pro-trial promo, a customer quote and a landing-page scene.",
+  "palette": [
+    "#FFF6E9",
+    "#FFE3D3",
+    "#1A1A2E",
+    "#FF6F91",
+    "#00B3A4",
+    "#FFC93C"
+  ],
+  "direction": {
+    "palette": "Memphis",
+    "fonts": "Mecha HUD"
+  },
+  "idea": "A mailbox that tidies itself as mail arrives"
+}
