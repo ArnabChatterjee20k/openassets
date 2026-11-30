@@ -1,0 +1,18 @@
+{
+  "date": "2026-11-30-2",
+  "theme": "Tonerpost Scan Relay Kit",
+  "description": "Kit for Tonerpost, a relay that keeps copiers and scanners emailing through Microsoft 365 after basic SMTP AUTH is switched off: dashboard icons, doodles, a living 3D copier, project cards, a deadline banner, an event and a thank-you video, and an isometric relay machine.",
+  "palette": [
+    "#2B1B2E",
+    "#45293F",
+    "#FFE9D6",
+    "#FF8E5E",
+    "#E5487A",
+    "#FFD27F"
+  ],
+  "direction": {
+    "palette": "Desert Dusk",
+    "fonts": "Activist"
+  },
+  "idea": "Keep scan to email working after Microsoft 365 turns off basic SMTP AUTH"
+}

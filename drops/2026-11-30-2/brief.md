@@ -1,0 +1,23 @@
+# Tonerpost Scan Relay Kit: brief
+
+**Use case.** Tonerpost is a hosted relay for office IT and MSPs. Copiers, scanners and line-of-business apps keep sending email through the customer's own Microsoft 365 mailbox after Microsoft retires basic SMTP AUTH. Tonerpost handles the modern auth (OAuth) and the device just points at `relay.tonerpost.io:587`. The buyer is an office manager or MSP tech with 40 multifunction printers that went quiet overnight. They need UI icons for the device dashboard, a landing-page hero, a deadline banner, a migration-clinic event video and a thank-you post for customers.
+
+**Idea.** *The scan light at sundown.* A copier's glowing scan bar sweeps across a warm dusk. The page it lights becomes an envelope, and the envelope flies home. Urgent like a protest flyer ("your scanners stop at the deadline") but warm, because the fix is easy.
+
+**Reference.** 1990s photocopied protest flyers and zines: toner speckle, a hard xerox contrast and a melted-heavy headline, crossed with the warm gradient skies of 70s desert travel posters.
+
+**Palette "Desert Dusk" (dark).** `#2B1B2E` dusk plum (bg) · `#45293F` mesa shadow (surface) · `#FFE9D6` sand paper (ink) · `#FF8E5E` scan-light orange (accent, the signature: scan bars, CTAs) · `#E5487A` alert rose (accent2, deadlines and warnings) · `#FFD27F` sun gold (pop: one dot, a delivered tick). Variants borrow Mid-century (light), Cherry Cola and Nordic Frost.
+
+**Type "Activist".** Climate Crisis for hero words (huge, few words, tight). Familjen Grotesk for body and subheads. Space Mono uppercase with wide tracking for eyebrows, device IDs, ports and timestamps.
+
+**Shared motif.** The **scan bar**: a horizontal bar of orange light with a soft bloom, sweeping across a page or a frame. Every asset has one (the banner's copier, the video wipes, the 3D lid glow, the scene's machine), plus envelopes flying on a dashed route.
+
+**Assets.**
+- **Icons (device dashboard UI):** Printer, Scan, Envelope, Paper Plane, Shield Check, Lock Key, Plugs Connected and Tray Inbox. They default to solid black, with regular, bold, thin, duotone, a dusk tile and a brutal variant.
+- **Stickers (landing-page doodles):** Loop Arrow (mark), Scribble Circle (mark), Sparkle Trio (mark), Flying Envelope with speed lines, Scanned Page with a tick, and Copy, an original copier mascot with a paper tongue and a little face.
+- **3D hero "Relay Copier":** a chunky office MFP. The lid peeks open with orange scan light spilling out, a sheet slides out of the output tray, the status LED blinks and an envelope hovers above it. Hover opens the lid wider; a click pops the envelope up with a flash. `material` is clay, glossy, metal or glass, and `mood` is idle or busy.
+- **3D cards:** *SMTP Relay* (an envelope with a glowing wax seal), *Modern Auth* (a shield with a glowing keyhole) and *Site Connector* (a small relay box with two antennas and an LED ring).
+- **Banner "Deadline Banner":** "Basic auth is switching off. Your scanners don't have to." The hero is a flat-drawn copier with a sweeping scan bar, a dashed route of three envelopes to an inbox tray, and device chips ("MX-4071 · Front desk · Delivered"). Wide is side by side, strip is copier plus headline, square stacks.
+- **Video "Migration Clinic" (event, 16:9, 10 s, 120 BPM):** bar 1: the scan bar sweeps down and reveals "LIVE CLINIC", with the date chip landing on beat 3. Bar 2: the hero title "Fix scan-to-email" in Climate on the downbeat, with a flash and an envelope streaking across. Bar 3: three agenda rows step in, one per beat, plus a host photo `image()`. Bar 4: the CTA "Save a seat: tonerpost.io/clinic" pops on the beat and the scan bar wipes out. Dust and grid run throughout.
+- **Video "Customer Thank-You" (thank-you, 1:1, 8 s):** beat 1: a page feeds out of a slot. Beat 3: the scan bar passes and "THANK YOU" prints in toner. Downbeat of bar 2: the customer name sweeps in and a stat counter climbs to "12,480 scans delivered". Bar 3: a personal note and signature, with an optional logo `image()`. Envelopes drift up like confetti, then everything fades.
+- **Scene "Scan Relay Machine":** archetype **process machine**, because Tonerpost takes a scanned page, wraps it in modern auth and delivers it (the last kit used interface-as-stage). An isometric copier on a desert-dusk plinth feeds pages onto a conveyor. They pass under a glowing OAuth arch where a key turns, fold into envelopes, and drop into a Microsoft-365-style mailbox tower (generic, no logo). Loops: scan bar sweep, conveyor, blinking LEDs, a turning key, drifting dust and a setting sun. The moment is a gold "delivered" flash at the mailbox. Variants are dusk, night, day, riso and frost.
