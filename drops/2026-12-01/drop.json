@@ -1,0 +1,18 @@
+{
+  "date": "2026-12-01",
+  "theme": "Tessel On-Device ML Kit",
+  "description": "Kit for Tessel, an iPad app that trains six kinds of machine-learning models on the device with no code: model-picker icons, classroom doodles, a living 3D training tablet, model project cards, an App Store banner, a milestone post, a tutorial intro and an isometric training desk.",
+  "palette": [
+    "#F2EBDD",
+    "#E4D9C4",
+    "#111111",
+    "#D9381E",
+    "#1D4E9E",
+    "#F2B90F"
+  ],
+  "direction": {
+    "palette": "Bauhaus",
+    "fonts": "Warm craft"
+  },
+  "idea": "Six kinds of machine learning models, trained on your iPad"
+}

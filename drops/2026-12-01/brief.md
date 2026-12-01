@@ -1,0 +1,23 @@
+# Tessel On-Device ML Kit: brief
+
+**Use case.** Tessel is an iPad app that trains six kinds of machine-learning models (image classifier, object detector, sound classifier, text classifier, tabular regressor, hand-pose/motion classifier) right on the device: drop in labelled examples, watch accuracy climb, export a Core ML file. No code, no cloud, $14.99 once. The buyers are teachers running ML units, students, indie iOS devs and makers. They need icons for the six model types in the app UI, a landing-page hero, an App Store/social banner, a "milestone" post for their community and a YouTube tutorial-series intro.
+
+**Idea.** *Teaching is building with blocks.* Each model type is one Bauhaus primitive in one primary colour; training is the moment the loose shapes snap into a tidy grid. Classroom-modernist, cosy rather than corporate: a teacher's sketchbook pinned to a Bauhaus poster.
+
+**Reference.** Bauhaus Vorkurs (Itten, Albers) and Herbert Bayer's primary-colour posters, warmed up with Fraunces type and handwritten Caveat notes like a teacher's margin comments.
+
+**Palette "Bauhaus" (light).** `#F2EBDD` cream paper (bg) · `#E4D9C4` card stock (surface) · `#111111` ink · `#D9381E` vermilion (accent: the hero shape, CTAs) · `#1D4E9E` cobalt (accent2: data, curves) · `#F2B90F` signal yellow (pop: one dot, a spark, an accuracy chip). Variants borrow Risograph, Matcha, Blueprint and Terracotta.
+
+**Type "Warm craft".** Fraunces 900 for hero words (tight, sometimes italic); Outfit for copy and UI; Caveat for handwritten notes, labels and annotations ("98% — nice!").
+
+**Shared motif.** **The six-tile grid:** circle (Image) · square (Objects) · triangle (Sound) · half-disc (Text) · bars (Tabular) · quarter-arc (Motion), in red / blue / yellow / ink on cream. Every asset has the tiles or shapes snapping together, plus a handwritten Caveat note.
+
+**Assets.**
+- **Icons (in-app model picker):** Images Square, Bounding Box, Waveform, Text Aa, Table, Hand Waving, Chart Line Up (training), Export (Core ML). Solid black default; regular / bold / thin / duotone / Bauhaus tile / brutal variants.
+- **Stickers:** Point Arrow, Scribble Circle, Sparkle Trio (marks), Tablet Sketch (iPad with a stylus and a circle on screen), Accuracy Curve (a rising line with a star), and Pip, an original round "neuron" mascot with three little dendrite arms.
+- **3D hero "Training Tablet":** a chunky tablet lying slightly tilted, with three Bauhaus primitives (red sphere, blue cube, yellow cone) floating above the screen and a progress bar glowing on it. Idle: shapes bob and orbit out of phase, progress bar fills each loop; hover lifts the shapes higher; click pops them up and flashes the screen. `material` clay / glossy / metal / glass; `mood` calm / training.
+- **3D cards:** *Image Classifier* (a camera with a glowing lens ring), *Sound Classifier* (a studio microphone with a glowing grille band), *Text Classifier* (a speech bubble with a glowing dot row).
+- **Banner "Train on iPad":** "Teach your iPad to *see.*" with "Six kinds of models. No code, no cloud." and CTA "Download on the App Store · $14.99". Hero: an iPad drawn in flat shapes showing the six-tile grid, an accuracy chip "98.4% accuracy", a Core ML export chip and a handwritten note. Wide side by side, strip drops body copy, square stacks.
+- **Video "Models Milestone" (milestone, 9:16, 8 s, 120 BPM):** bar 1: shapes tumble in and stack on beats; beat 4 the counter starts. Bar 2 downbeat: counter lands on "100,000" with a flash and shockwave square, label "models trained on iPad". Bar 3: thank-you line by words, optional community photo `image()` in a circle frame; handwritten note. Bar 4: CTA chip pops, shapes fall away.
+- **Video "Tutorial Intro" (intro, 16:9, 6 s, 120 BPM):** beat 1–4: six tiles slam onto a grid one per half-beat; bar 2 downbeat: tiles rotate/snap into the Tessel mark, wordmark sweeps in; then episode chip "Episode 12" and title "Train a sound classifier" by words, optional host photo `image()`; bar 3 glint, handwritten "with Ms. Okafor"; tiles fly out.
+- **Scene "Training Desk"** (archetype **interface as stage**, because the iPad UI is the product; the last kit used a process machine): a giant isometric iPad on a classroom desk. Its screen shows the six-tile picker, a loss curve and a progress bar. Example cards (photo, waveform, "hello") float down into the screen; a stylus leans; a pencil cup and plant sit nearby. Loops: cards drift down, progress bar fills, loss curve pulses, a little blinking cursor, a pendulum desk toy, steam from a mug. Moment: training completes, a yellow flash and a model cube pops up out of the screen. Variants: day, evening, riso, blueprint, matcha.
