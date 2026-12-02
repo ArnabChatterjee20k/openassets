@@ -1,0 +1,18 @@
+{
+  "date": "2026-12-02",
+  "theme": "Doorlist Agent Trust Kit",
+  "description": "Kit for Doorlist, the trust layer that checks every AI agent's pass, scopes and spend before it reaches your API: console icons, door-list doodles, a 3D trust seal, product cards, a launch banner, a webinar lower third, a vertical launch reel and an isometric agent checkpoint.",
+  "palette": [
+    "#12001F",
+    "#24003D",
+    "#FBEFFF",
+    "#B026FF",
+    "#FF2E88",
+    "#FFD600"
+  ],
+  "direction": {
+    "palette": "Ultraviolet Club",
+    "fonts": "Gallery"
+  },
+  "idea": "The trust layer for AI agents"
+}
