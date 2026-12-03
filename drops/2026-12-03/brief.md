@@ -1,0 +1,23 @@
+# Hashmark Agent Analytics Kit — brief
+
+**Use case.** Hashmark shows which AI agents visit your website (GPTBot, ClaudeBot, PerplexityBot…), how often and which pages they read, and serves them a clean markdown version of each page instead of 80 KB of HTML. Buyers are growth and docs teams at SaaS companies who want to be quoted correctly by AI answers. They need dashboard icons, a landing-page hero, feature cards (Agent Analytics / Markdown Serving / Access Rules), a launch post, a feature explainer and a holiday greeting to customers.
+
+**Idea.** *A black-tie service for robots.* Your site is the house; Hashmark is the maître d' who keeps the guest book (who came, when, what they read) and serves each agent its page plated as markdown on a gold tray. The serif of luxury is replaced by urgent, melting protest type: the agents are already here, serve them right.
+
+**Reference.** Barbara Kruger's slogan bars crossed with a gilt stock-exchange board: huge heavy display words knocked out of solid bars, mono ticker data beneath, gold foil on lacquer black.
+
+**Palette "Ink & Gold" (dark).** `#0D0D0F` lacquer (bg) · `#1C1C20` velvet panel (surface) · `#F3EDE2` ivory (ink) · `#C9A45C` gold foil (accent: the "#" and every served page) · `#6E6A62` pewter (accent2: secondary data, HTML clutter) · `#E8D9B5` champagne (pop: one highlight, a live dot, a glint). Variants borrow Swiss, Bauhaus, Acid and Desert Dusk.
+
+**Type "Activist".** Climate Crisis for one or two hero words (uppercase, tight); Familjen Grotesk for copy and subheads; Space Mono uppercase, wide-tracked for bot names, visit counts, byte sizes and chips.
+
+**Shared motif.** The gold **`#`**, markdown's heading mark, used as the brand seal, and the *slogan bar*: a solid gold bar with a hero word knocked out of it. Ticker lines in mono (`GPTBot · /pricing · 200 · text/markdown · 6.1 KB`) are the secondary texture.
+
+**Assets.**
+- **Icons (dashboard UI, 8):** Agent Visits (Footprints), Markdown (MarkdownLogo), Markdown Page (FileMd), Agent Traffic (ChartBar), Visitor Seen (Eye), Website (Globe), Token Savings (Gauge), Crawl Rules (Funnel). Solid black default; regular / bold / thin / duotone / gold tile / brutal variants.
+- **Stickers (6):** Swoop Arrow, Scribble Underline, Starburst (marks); Hash Mark (chunky # doodle), Markdown Page (folded page with # line), Crawly (original mascot: a round crawler spider with a monocle and a tiny bow tie).
+- **3D hero "Gold Hash":** a thick bevelled `#` standing on its edge, with a thin orbit ring carrying three little "visitor" beads. Idle: beads orbit, the hash catches a glint; hover speeds the orbit and lifts the glow; click: the # does a quarter spin with a flash. Clay / glossy / metal / glass; calm / busy mood.
+- **3D cards (3):** *Agent Analytics* (a glossy bar chart with a glowing top bar), *Markdown Serving* (a serving cloche with lid lifting, light glowing underneath), *Access Rules* (a padlock with a glowing keyhole).
+- **Banner "Agent Traffic Report" (launch post):** slogan-bar headline left ("Bots read your site. *Serve them markdown.*"); right, a velvet "guest book" panel ranking agents with gold bars and a `84 KB → 6 KB` chip. Strip drops body + panel rows; square stacks.
+- **Video "Markdown Explainer" (tech, 16:9, 10 s):** bar 1 a bloated HTML page of tag soup scrolls, mono byte counter climbs to 84 KB; beat 4 an agent request line types `GET /pricing · Accept: text/markdown`; bar 2 downbeat: the soup collapses into the gold slogan bar "MARKDOWN" with flash + shockwave, page re-sets as clean `#` markdown; bar 3 the counter slams 84 KB → 6 KB, "−93% tokens" on the beat, three proof chips; bar 4 product name + CTA, glint, fade. Optional screenshot replaces the page.
+- **Video "Holiday Greeting" (greeting, 1:1, 8 s):** beat 1 a mono line types `# Happy holidays`; beat 3 the `#` flips into a gold eight-point star and bursts gold dust, heading re-sets huge in Climate Crisis; bar 2 the customer name + message words in; bar 3 signature + optional team photo in a gold frame, glint; slow snow of tiny `#` and dots throughout; fade.
+- **Scene "Agent Guest House" (landing hero, isometric SVG, 6 s loop).** Archetype: **network / system**, because Hashmark sits between one site and many agents: a central platform holds a black-and-gold server "house" with a tally board; three agent drones on floating pads around it are linked by bridges; gold `.md` cards travel out along the bridges while pewter HTML blocks stay home; the board's counter ticks; the moment: a new drone docks with a gold flash and a "+1" pops. Night / dusk / daylight (Swiss) / acid variants.

@@ -1,0 +1,18 @@
+{
+  "date": "2026-12-03",
+  "theme": "Hashmark Agent Analytics Kit",
+  "description": "Kit for Hashmark, which shows which AI agents visit your site and serves them markdown: dashboard icons, doodles, a gold-hash 3D hero, feature cards, a launch banner, a markdown explainer, a holiday greeting and an isometric guest-house scene.",
+  "palette": [
+    "#0D0D0F",
+    "#1C1C20",
+    "#F3EDE2",
+    "#C9A45C",
+    "#6E6A62",
+    "#E8D9B5"
+  ],
+  "direction": {
+    "palette": "Ink & Gold",
+    "fonts": "Activist"
+  },
+  "idea": "See which AI agents visit your website & serve them markdown"
+}
