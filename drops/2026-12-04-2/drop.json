@@ -1,0 +1,18 @@
+{
+  "date": "2026-12-04-2",
+  "theme": "Napkin Sketch-to-Patent Kit",
+  "description": "Launch kit for Napkin, an app that turns a snapped sketch into patent drawings and a provisional filing, then licenses the idea for royalties.",
+  "palette": [
+    "#FDF3F8",
+    "#F7DDEB",
+    "#3A1F4A",
+    "#FF7EB6",
+    "#8A7BFF",
+    "#4FD1C5"
+  ],
+  "direction": {
+    "palette": "Candy",
+    "fonts": "Poster shout"
+  },
+  "idea": "Snap a sketch, patent your idea and license it for income"
+}
