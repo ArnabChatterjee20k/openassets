@@ -1,0 +1,23 @@
+# Millrun Software Factory Kit — brief
+
+**Use case.** Millrun lets an engineering team design its own *software factory*: a line of AI agent stations (Spec → Build → Test → Ship) that tickets ride down until they come out as merged, deployed pull requests. Buyers are founders and platform leads at 5–50 person startups who want to ship more without hiring a floor of engineers. They need app UI icons, a landing hero, feature cards (Agent Stations / Test Bench / Release Line), a launch banner, a feature announcement and a launch-day countdown.
+
+**Idea.** *The happiest factory in town.* Not grey smokestacks: a sunny, juice-bottling-plant kind of factory where little orange crates (your tickets) trundle down a green belt, get stamped by friendly robot arms and roll out the door shipped. Warm, handmade, optimistic: building software should feel like a well-run workshop.
+
+**Reference.** 1950s–60s American factory trade catalogues and Charley Harper's flat geometric illustration, with the cheerful labelling of vintage fruit-crate art. Flat shapes, hard offset ink shadows, hand-lettered notes in the margins.
+
+**Palette "Citrus Pop" (light).** `#FFF8E1` cream paper (bg) · `#FFE9A8` lemon panel (surface) · `#1C2B1A` deep leaf (ink: all small text, outlines, offset shadows) · `#FF7A00` tangerine (accent: crates, CTAs, hero words) · `#2BB24C` lime-green (accent2: the conveyor belt, "passed" checks) · `#FF3D7F` grapefruit pink (pop: one live dot, one stamp). Variants borrow Mid-century, Bauhaus, Terracotta, Forest Moss and Memphis.
+
+**Type "Warm craft".** Fraunces (900, soft wonky old-style, an italic word mixed in) for heroes; Outfit for copy and UI; Caveat for handwritten margin notes ("← 3 agents on this one!"), chips and labels.
+
+**Shared motif.** The **conveyor**: a lime belt with dashed rollers carrying rounded tangerine crates (tickets), plus a **six-tooth cog** as the brand seal. Each asset has a belt, a crate or the cog, and one Caveat annotation with a hand-drawn arrow.
+
+**Assets.**
+- **Icons (app UI, 8):** Factory, Station Settings (GearSix), Agent (Robot), Work Queue (Kanban), Pipeline (FlowArrow), Test Run (TestTube), Merged PR (GitMerge), Ship (RocketLaunch). Solid black default; regular / bold / thin / duotone / tile / brutal variants.
+- **Stickers (6):** Loop Arrow, Scribble Circle, Sparkle Trio (marks); Cog, Shipped Crate (a crate with a check stamp); Rivet (original mascot: a round tangerine robot foreman with a hard hat and a wrench).
+- **3D hero "Factory in a Box":** a cute sawtooth-roof factory on a plinth, a smokestack, a green conveyor out front carrying three orange crates, a cog on the wall. Idle: crates travel the belt, cog turns, smoke puffs, window light blinks. Hover speeds the line; click pops a crate up with a squash. Clay / glossy / metal / glass; calm / rush-hour mood.
+- **3D cards (3):** *Agent Stations* (a white robot arm with a glowing gripper LED), *Test Bench* (a flask with glowing liquid and rising bubbles), *Release Line* (a rocket with a glowing porthole and exhaust).
+- **Banner "Factory Launch" (launch post):** left: eyebrow, Fraunces headline "Build your dream *software factory*", body, CTA; right: an assembly line — four station blocks on a belt, crates flowing, a merged-PR counter chip and a Caveat note. Strip drops body; square stacks the line above the copy.
+- **Video "Feature Announcement" (announcement, 16:9, 10 s):** bar 1 a cream stage, belt slides in, crates trundle; beat 4 a stamp slams "NEW" (flash + ring); bar 2 title "Parallel Lines" sweeps in, eyebrow "Millrun 2.0"; bar 2.5 the single belt splits into three, crates fan out; bar 3 three benefit chips pop on beats; bar 4 CTA + date, glint, belt exits. Optional screenshot sits on a lemon card in place of the belt split.
+- **Video "Launch Countdown" (countdown, 9:16, 8 s):** crates ride up a vertical belt; on each beat a crate stops under a press and gets stamped 5…4…3…2…1 (squash + ring); bar 3 downbeat the last crate bursts open into confetti, "We're live" + date "Thu, Dec 11 · 9:00 PT" + "on Product Hunt"; hold with drifting confetti, CTA pill, fade. Optional logo on the final crate.
+- **Scene "Ticket to PR Line" (landing hero, isometric SVG, 6 s loop).** Archetype: **process machine**, because Millrun turns raw tickets into shipped code: tickets drop into a hopper, ride a green belt through three stations (Spec arm, Build press, Test scanner with a sweeping beam) and come out as orange crates stacked on a little delivery cart; gauges, pipes, a status board, cogs spinning. The moment: the scanner flashes green and a "✓ merged" tag pops above a crate. Day / dusk / night / Bauhaus variants.

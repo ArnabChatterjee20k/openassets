@@ -1,0 +1,18 @@
+{
+  "date": "2026-12-04",
+  "theme": "Millrun Software Factory Kit",
+  "description": "Launch kit for Millrun, a platform for designing your own line of AI agent stations that turn tickets into merged, shipped pull requests.",
+  "palette": [
+    "#FFF8E1",
+    "#FFE9A8",
+    "#1C2B1A",
+    "#FF7A00",
+    "#2BB24C",
+    "#FF3D7F"
+  ],
+  "direction": {
+    "palette": "Citrus Pop",
+    "fonts": "Warm craft"
+  },
+  "idea": "Build your dream software factory"
+}
