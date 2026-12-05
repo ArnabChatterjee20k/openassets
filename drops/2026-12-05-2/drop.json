@@ -1,0 +1,18 @@
+{
+  "date": "2026-12-05-2",
+  "theme": "Recto One-Page Notepad Kit",
+  "description": "Kit for Recto, a free browser notepad with exactly one page: open the tab, write down whatever you need right now, and it stays saved on your device.",
+  "palette": [
+    "#F4EFE6",
+    "#EAE2D3",
+    "#1F2A6B",
+    "#FF48B0",
+    "#0078BF",
+    "#FFE800"
+  ],
+  "direction": {
+    "palette": "Risograph",
+    "fonts": "High fashion"
+  },
+  "idea": "One page for whatever you need to write down right now"
+}
