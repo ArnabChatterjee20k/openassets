@@ -1,0 +1,18 @@
+{
+  "date": "2026-12-05",
+  "theme": "Deadbolt One-File Vault Kit",
+  "description": "Kit for Deadbolt, a password manager that keeps passwords, API keys and scoped AI-agent access in one encrypted file you own.",
+  "palette": [
+    "#0B0B0B",
+    "#1A1A1A",
+    "#F0FFE0",
+    "#C6FF00",
+    "#FF00E5",
+    "#00F0FF"
+  ],
+  "direction": {
+    "palette": "Acid",
+    "fonts": "Mecha HUD"
+  },
+  "idea": "Passwords, keys and AI agent access in one file you own"
+}
