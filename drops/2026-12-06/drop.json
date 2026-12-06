@@ -1,0 +1,18 @@
+{
+  "date": "2026-12-06",
+  "theme": "Lull Bedside Clock Kit",
+  "description": "Kit for Lull 2.0, the app that turns a charging Android into a bedside clock and now wakes you with alarms: settings icons, a docked-phone 3D hero, feature cards, an update banner, stickers, a demo lower-third, a launch story and an animated nightstand scene.",
+  "palette": [
+    "#2A0A10",
+    "#3F1019",
+    "#FFE8E0",
+    "#E3173E",
+    "#F5C6AA",
+    "#F7B32B"
+  ],
+  "direction": {
+    "palette": "Cherry Cola",
+    "fonts": "Editorial luxe"
+  },
+  "idea": "Your charging Android as a bedside clock, now with alarms"
+}
