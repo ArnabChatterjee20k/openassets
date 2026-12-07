@@ -1,0 +1,18 @@
+{
+  "date": "2026-12-07-2",
+  "theme": "Magpie Multimodal Retrieval Kit",
+  "description": "Launch kit for Magpie-1.2B, a small open-weights model that searches photos and text in one space: playground icons, doodle stickers, a 3D retrieval-lens hero, product cards, a launch banner, a promo, a customer-quote clip and an animated search-stage scene.",
+  "palette": [
+    "#F2EBDD",
+    "#E4D9C4",
+    "#111111",
+    "#D9381E",
+    "#1D4E9E",
+    "#F2B90F"
+  ],
+  "direction": {
+    "palette": "Bauhaus",
+    "fonts": "70s sunshine"
+  },
+  "idea": "Mistral's 1.2B open model for multimodal retrieval"
+}
