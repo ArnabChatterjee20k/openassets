@@ -1,0 +1,18 @@
+{
+  "date": "2026-12-07",
+  "theme": "Sumline Natural-Language Calculator Kit",
+  "description": "Launch kit for Sumline, a notepad calculator that answers math typed in plain words: app icons, doodle stickers, a neon 3D calculator hero, engine cards, a launch banner, a feature announcement, a launch countdown and an animated machine scene.",
+  "palette": [
+    "#12001F",
+    "#24003D",
+    "#FBEFFF",
+    "#B026FF",
+    "#FF2E88",
+    "#FFD600"
+  ],
+  "direction": {
+    "palette": "Ultraviolet Club",
+    "fonts": "Disco night"
+  },
+  "idea": "A natural-language calculator"
+}
