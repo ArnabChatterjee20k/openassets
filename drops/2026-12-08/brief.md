@@ -1,0 +1,23 @@
+# Kerf Safe Link Kit — brief
+
+**Use case.** Kerf (kerf.to) is a link shortener for small teams and creators who are tired of shady redirect services. Every link is scanned for malware and phishing before it goes live, click stats are private to the owner (no ad trackers, no resold data), and every link and stat is backed up nightly and exportable as CSV. The team needs: dashboard icons, landing-page doodles, a 3D hero, cards for the three pillars (Safety Scan, Private Stats, Nightly Backups), a launch banner, a story for their "Kerf Live" workshop and a thank-you clip for their first 10,000 users.
+
+**Idea.** *Every link, drafted and measured.* A kerf is the width of a saw cut, and the kit treats a long URL like a part on a cyanotype engineering sheet: white drafting lines on blueprint blue, dimension lines with arrowheads measure the long URL ("212 chars"), a dashed cut line snips it, and the short slug ("kerf.to/demo") comes out stamped with a yellow SAFE check. The Arcade type pairing makes the dry drafting playful: an engineer's plan drawn by someone who grew up on 8-bit games.
+
+**Reference.** 1950s cyanotype engineering prints (title blocks, hatched sections, dimension callouts) crossed with 1980s arcade attract screens (Press Start pixel labels, chunky 3D marquee letters).
+
+**Palette "Blueprint" (dark).** `#0F3B8C` blueprint paper (bg) · `#134AA8` drafting panel (surface) · `#EAF2FF` drafting chalk (ink, copy) · `#FFFFFF` line white (accent: outlines, dimension lines) · `#7FB2FF` faded cyan (accent2: grids, secondary lines, hatching) · `#FFDD00` safety yellow (pop: only the SAFE check / one CTA spark per asset). Variants borrow Neo-brutalist, Nordic Frost, Cherry Cola and Forest Moss.
+
+**Type "Arcade".** Nabla for one or two hero words only, big ("KERF", "LIVE", "THANKS"). Rubik Mono One for headlines/copy in caps. Press Start 2P for labels, chips, URLs and data at integer sizes.
+
+**Shared motif.** The *dimension line*: a thin white line with arrowheads and a centred measurement label, plus a dashed cut mark with tiny scissors. A faint 1:1 drafting grid and a title-block corner ("SHEET 01 · KERF.TO") sit behind every layout.
+
+**Assets.**
+- **Icons** (dashboard UI), 8 Phosphor glyphs: Short Link, Shorten, Safety Scan, Blocked Link, Private Stats, Nightly Backup, QR Code, Link History. Solid black default; regular / bold / thin / duotone / blueprint tile / brutal variants.
+- **Stickers**: Loop Arrow, Scribble Circle, Sparkle Trio (marks); Chain Link, Safety Shield (objects); Snip, an original scissors mascot with googly eyes.
+- **3D hero "Safe Chain Link"**: two interlocked chunky chain links, with a shield tag hanging off them whose check glows. Idle: tag swings, check pulses, links breathe apart a hair. Hover: check brightens, links part. Click: the tag spins once and the check flashes. Clay / glossy / metal / glass; calm / lively moods.
+- **3D cards**: *Safety Scan* (a white shield with a glowing check ring), *Private Stats* (three rounded bars, the tallest with a glowing cap, behind a small lock), *Nightly Backups* (a retro floppy disk with a glowing label strip).
+- **Banner "Shorten Safely Launch"**: headline left ("Short links. No surprises."). Right: a drafting panel where a long URL strip is measured by a dimension line (212 chars), a dashed cut, and the short slug card `kerf.to/demo` with a SAFE stamp, plus chips "0 threats · scanned 0.4s" and "1,284 clicks · private". Stacks on square; strip drops chips and body.
+- **Video "Kerf Live Workshop"** (event, 1080×1920 story, 10 s, 120 BPM): bar 1 grid draws in, title block lines sweep; beat 4 — "KERF LIVE" in Nabla slams with a shockwave; bar 2 — session title words in, dimension line draws under it, date/time chips pop on beats; bar 3 — speaker card (image or initials) slides in with name and role; bar 4 — RSVP CTA pops, glint, gentle hold with drifting grid; fade.
+- **Video "10K Thank You"** (thank-you, 1080×1080, 8 s, 120 BPM): counter rolls 0 → 10,000 links-users on a dimension line; at bar 2 downbeat "THANKS" in Nabla hits with yellow confetti (squares + pixel stars) that arcs and drifts; message words in; signature row with optional team photo; second burst at bar 3.
+- **Scene "Link Cutting Machine"** (process machine: Kerf takes a long URL in, inspects it, cuts it and files a copy, so a machine makes that visible): a long URL ribbon feeds from a spool into a scanner arch (beam sweeps, light turns yellow on pass), then into a cutter whose blade chops on a beat (the moment: spark flash), and a short tag drops onto a conveyor out; a stats gauge needle wiggles on top and a backup cabinet below receives copied cards. Blueprint sheet background with grid; variants night shift, paper (light), brutal, moss.

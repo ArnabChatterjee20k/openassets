@@ -1,0 +1,18 @@
+{
+  "date": "2026-12-08",
+  "theme": "Kerf Safe Link Kit",
+  "description": "Launch kit for Kerf, a link shortener that scans every link for threats, keeps click stats private and backs everything up nightly: dashboard icons, doodle stickers, a 3D chain-link hero, pillar cards, a launch banner, a workshop story, a thank-you clip and an animated link-cutting machine.",
+  "palette": [
+    "#0F3B8C",
+    "#134AA8",
+    "#EAF2FF",
+    "#FFFFFF",
+    "#7FB2FF",
+    "#FFDD00"
+  ],
+  "direction": {
+    "palette": "Blueprint",
+    "fonts": "Arcade"
+  },
+  "idea": "Link shortener with safety checks, private stats and backups"
+}
