@@ -12,7 +12,24 @@ const json = (status, body, headers = {}) => ({ status, body, headers });
 const bad = (message) => json(400, { error: message });
 const NEEDS_LOGIN = json(401, { error: 'Sign in to use your gallery.' }, { 'Cache-Control': 'no-store' });
 
-export async function handleSearch(params, deps) {
+/**
+ * Query-string value as text. The Appwrite runtime hands `req.query` over
+ * still URL-encoded ("rain%20cloud", "rain+cloud"), so decode it here. A
+ * value that is already decoded, or isn't valid encoding, is used as is.
+ */
+export function queryValue(v) {
+  if (v === undefined || v === null) return undefined;
+  const s = String(Array.isArray(v) ? v[0] : v).replace(/\+/g, ' ');
+  if (!/%[0-9a-f]{2}/i.test(s)) return s;
+  try {
+    return decodeURIComponent(s);
+  } catch {
+    return s;
+  }
+}
+
+export async function handleSearch(raw, deps) {
+  const params = Object.fromEntries(Object.entries(raw ?? {}).map(([k, v]) => [k, queryValue(v)]));
   const query = String(params.q ?? '').trim().replace(/\s+/g, ' ');
   if (!query) return bad('`q` is required.');
   if (query.length > MAX_QUERY) return bad(`\`q\` is too long (max ${MAX_QUERY} chars).`);

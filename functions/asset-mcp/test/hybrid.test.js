@@ -1,7 +1,7 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { exactScore, fuse, queryTerms, tokenize } from '../src/hybrid.js';
-import { handleSearch } from '../src/rest.js';
+import { handleSearch, queryValue } from '../src/rest.js';
 
 const A = (id, extra = {}) => ({ id, slug: id.split('/').at(-1), kind: 'sticker', category: '', tags: [], ...extra });
 const rainCloud = A('d/stickers/rain-cloud', { tags: ['weather', 'cloud', 'rain', 'doodle'] });
@@ -85,4 +85,23 @@ test('handleSearch: backend failure is a 502, not a throw', async () => {
   const r = await handleSearch({ q: 'rain' }, { hybridSearch: async () => { throw new Error('down'); } });
   assert.equal(r.status, 502);
   assert.equal(r.headers['Cache-Control'], 'no-store');
+});
+
+test('queryValue decodes what the Appwrite runtime passes through raw', () => {
+  assert.equal(queryValue('rain%20cloud%20sticker'), 'rain cloud sticker');
+  assert.equal(queryValue('rain+cloud'), 'rain cloud');
+  assert.equal(queryValue('caf%C3%A9'), 'café');
+  assert.equal(queryValue('already decoded'), 'already decoded');
+  assert.equal(queryValue('100%'), '100%'); // not encoding: left alone
+  assert.equal(queryValue('%E0%A4%A'), '%E0%A4%A'); // malformed: left alone
+  assert.equal(queryValue(undefined), undefined);
+});
+
+test('handleSearch decodes encoded params before searching', async () => {
+  const calls = [];
+  const deps = { hybridSearch: async (a) => (calls.push(a), { mode: 'hybrid', results: [] }) };
+  const r = await handleSearch({ q: 'rain%20cloud%20sticker', kind: 'stickers', scope: undefined }, deps);
+  assert.equal(r.status, 200);
+  assert.equal(r.body.query, 'rain cloud sticker');
+  assert.equal(calls.at(-1).query, 'rain cloud sticker');
 });
