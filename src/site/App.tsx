@@ -4,18 +4,52 @@ import { Home } from './pages/Home';
 import { DropPage } from './pages/DropPage';
 import { AssetPage } from './pages/AssetPage';
 import { RenderPage } from './pages/RenderPage';
+import { LoginPage } from './pages/LoginPage';
+import { GalleryPage } from './pages/GalleryPage';
+import { AccountProvider, useAccount } from './account';
 
 const NAV_KINDS: Kind[] = ['scene', 'card3d', 'icon3d', 'video', 'banner', 'sticker', 'icon'];
 
 export function App() {
   const { path, query } = useRoute();
 
-  // Headless render target for CI: no chrome, no layout.
+  // Headless render target for CI: no chrome, no layout, no account.
   if (path.startsWith('/render/')) return <RenderPage id={path.slice('/render/'.length)} query={query} />;
 
+  return (
+    <AccountProvider>
+      <Site path={path} query={query} />
+    </AccountProvider>
+  );
+}
+
+function AccountLinks() {
+  const { user, logOut } = useAccount();
+  if (user === undefined) return null;
+  if (!user)
+    return (
+      <a className="pill sm" href={href('/login', { next: window.location.hash.slice(1) || '/' })}>
+        Log in
+      </a>
+    );
+  return (
+    <span className="row nav-account">
+      <a className="pill sm" href={href('/gallery')}>
+        ♥ Gallery
+      </a>
+      <button type="button" className="pill sm" onClick={() => logOut()} title={user.email}>
+        Log out
+      </button>
+    </span>
+  );
+}
+
+function Site({ path, query }: { path: string; query: URLSearchParams }) {
   let page;
   if (path.startsWith('/kit/')) page = <DropPage date={path.slice('/kit/'.length)} />;
   else if (path.startsWith('/drop/')) page = <DropPage date={path.slice('/drop/'.length)} />;
+  else if (path === '/login') page = <LoginPage query={query} />;
+  else if (path === '/gallery') page = <GalleryPage />;
   else if (path.startsWith('/asset/')) page = <AssetPage key={path} id={path.slice('/asset/'.length)} query={query} />;
   else page = <Home query={query} />;
 
@@ -36,9 +70,7 @@ export function App() {
             ))}
             <a href={href('/', { view: 'kits' })}>Kits</a>
           </nav>
-          <a className="pill sm" href={href('/', { kind: 'all' })}>
-            Browse all
-          </a>
+          <AccountLinks />
         </div>
       </header>
       <main className="container">{page}</main>

@@ -7,15 +7,18 @@
 // - throttle: at least MIN_GAP_MS between requests
 // - cancel: a newer query aborts the in-flight request; so does unmount
 // - timeout: TIMEOUT_MS per request (the DB can cold-start slowly)
-// - cache: last CACHE_SIZE answers by (kind, query)
+// - cache: last CACHE_SIZE answers by (scope, kind, query)
+//
+// With `gallery`, the search covers only the signed-in user's saved assets
+// (scope=gallery, authenticated with their Appwrite JWT).
 // - circuit breaker: after MAX_FAILURES failures in a row, or one 429 from the
 //   Appwrite Firewall, stop calling for COOLDOWN_MS (or Retry-After, if longer)
 import { useEffect, useState } from 'react';
 import type { Kind } from '@/lib/types';
+import { FUNCTION_URL } from './appwrite';
 
-const DEFAULT_URL = 'https://openassets-mcp.sgp.appwrite.run/search';
 /** Set VITE_SEARCH_URL to another endpoint, or to '' to turn hybrid search off. */
-const SEARCH_URL: string = import.meta.env.VITE_SEARCH_URL ?? DEFAULT_URL;
+const SEARCH_URL: string = import.meta.env.VITE_SEARCH_URL ?? `${FUNCTION_URL}/search`;
 
 const DEBOUNCE_MS = 350;
 const MIN_GAP_MS = 800;
@@ -31,6 +34,12 @@ export type HybridStatus =
   | 'loading' // request scheduled or in flight: show local results meanwhile
   | 'ready' // `ids` holds the ranked hybrid results
   | 'failed'; // this query failed: use local search
+
+export interface GalleryScope {
+  jwt: () => Promise<string>;
+  /** Changes whenever the saved set changes, so cached gallery answers go stale. */
+  version: string;
+}
 
 export interface HybridState {
   status: HybridStatus;
@@ -57,12 +66,17 @@ class RateLimited extends Error {
   }
 }
 
-async function fetchHybrid(query: string, kind: Kind | 'all', signal: AbortSignal): Promise<string[]> {
+async function fetchHybrid(query: string, kind: Kind | 'all', signal: AbortSignal, gallery?: GalleryScope): Promise<string[]> {
   const url = new URL(SEARCH_URL);
   url.searchParams.set('q', query);
   if (kind !== 'all') url.searchParams.set('kind', kind);
   url.searchParams.set('limit', String(LIMIT));
-  const res = await fetch(url, { signal, headers: { Accept: 'application/json' } });
+  const headers: Record<string, string> = { Accept: 'application/json' };
+  if (gallery) {
+    url.searchParams.set('scope', 'gallery');
+    headers.Authorization = `Bearer ${await gallery.jwt()}`;
+  }
+  const res = await fetch(url, { signal, headers });
   if (res.status === 429) throw new RateLimited(Number(res.headers.get('Retry-After')) || 0);
   if (!res.ok) throw new Error(`search ${res.status}`);
   const body = (await res.json()) as { results?: { id?: unknown }[] };
@@ -72,9 +86,9 @@ async function fetchHybrid(query: string, kind: Kind | 'all', signal: AbortSigna
 
 const OFF: HybridState = { status: 'off', ids: [] };
 
-export function useHybridSearch(rawQuery: string, kind: Kind | 'all'): HybridState {
+export function useHybridSearch(rawQuery: string, kind: Kind | 'all', gallery?: GalleryScope): HybridState {
   const query = normalize(rawQuery);
-  const key = `${kind}|${query}`;
+  const key = `${gallery ? `gallery:${gallery.version}` : 'all'}|${kind}|${query}`;
   const eligible = !!SEARCH_URL && query.length >= MIN_CHARS;
   // Tagged with its key so a render after the query changes never shows the previous query's ids.
   const [state, setKeyed] = useState<HybridState & { key: string }>({ ...OFF, key: '' });
@@ -107,7 +121,7 @@ export function useHybridSearch(rawQuery: string, kind: Kind | 'all'): HybridSta
         controller.abort();
       }, TIMEOUT_MS);
       try {
-        const ids = await fetchHybrid(query, kind, controller.signal);
+        const ids = await fetchHybrid(query, kind, controller.signal, gallery);
         failures = 0;
         remember(key, ids);
         setState({ status: 'ready', ids });
@@ -134,6 +148,7 @@ export function useHybridSearch(rawQuery: string, kind: Kind | 'all'): HybridSta
       clearTimeout(timeout);
       controller.abort();
     };
+    // `gallery` is read through `key` (its version); its jwt function is stable.
   }, [key, eligible, query, kind]);
 
   if (!eligible) return OFF;

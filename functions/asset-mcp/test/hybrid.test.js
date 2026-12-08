@@ -73,7 +73,7 @@ test('handleSearch validates and normalises', async () => {
   const deps = { hybridSearch: async (a) => (calls.push(a), { mode: 'hybrid', results: [{ id: 'x', score: 1 }] }) };
   const r = await handleSearch({ q: '  rain   cloud ', kind: 'stickers', limit: '999' }, deps);
   assert.equal(r.status, 200);
-  assert.deepEqual(calls.at(-1), { query: 'rain cloud', kind: 'sticker', limit: 48 });
+  assert.deepEqual(calls.at(-1), { query: 'rain cloud', kind: 'sticker', limit: 48, ids: undefined });
   assert.match(r.headers['Cache-Control'], /max-age/);
   assert.equal((await handleSearch({ q: 'x', kind: 'all' }, deps), calls.at(-1).kind), undefined);
   assert.equal((await handleSearch({}, deps)).status, 400);

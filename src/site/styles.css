@@ -767,3 +767,129 @@ button.ghost {
   padding: 24px;
   background: #050507;
 }
+
+/* ---------- Gallery: save button, auth, MCP tokens ---------- */
+.save-btn {
+  padding: 5px 12px;
+}
+
+.save-btn.on {
+  color: var(--sunset);
+  border-color: var(--sunset);
+}
+
+.save-btn:disabled {
+  opacity: 0.6;
+  cursor: default;
+}
+
+/* On cards: a small round heart over the preview, opposite the kind tag. */
+.save-btn.compact {
+  position: absolute;
+  top: 8px;
+  right: 8px;
+  z-index: 2;
+  width: 30px;
+  height: 30px;
+  padding: 0;
+  justify-content: center;
+  background: rgba(10, 10, 10, 0.72);
+  opacity: 0;
+  transition: opacity 0.15s, border-color 0.15s;
+}
+
+.card:hover .save-btn.compact,
+.card:focus-within .save-btn.compact,
+.save-btn.compact.on,
+.save-btn.compact:focus-visible {
+  opacity: 1;
+}
+
+@media (hover: none) {
+  .save-btn.compact {
+    opacity: 1;
+  }
+}
+
+.nav-account {
+  gap: 8px;
+}
+
+.auth {
+  max-width: 420px;
+  margin: 64px auto;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.auth-form {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.auth-form label {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.auth input,
+.token-form input {
+  font: inherit;
+  color: var(--ink);
+  background: var(--canvas-card);
+  border: 1px solid var(--hairline);
+  border-radius: var(--r);
+  padding: 9px 12px;
+}
+
+.auth input:focus,
+.token-form input:focus {
+  outline: none;
+  border-color: var(--pill-border);
+}
+
+.auth-form button[type='submit'] {
+  justify-content: center;
+  margin-top: 4px;
+}
+
+.form-error {
+  margin: 0;
+  color: #ff8a80;
+  font-size: 14px;
+}
+
+.token-form {
+  gap: 8px;
+  margin: 16px 0;
+}
+
+.tokens {
+  width: 100%;
+  margin-top: 16px;
+  border-collapse: collapse;
+  font-size: 14px;
+}
+
+.tokens th {
+  text-align: left;
+  font-family: var(--mono);
+  font-size: 11px;
+  letter-spacing: 1.1px;
+  text-transform: uppercase;
+  color: var(--mute);
+  font-weight: 400;
+}
+
+.tokens th,
+.tokens td {
+  padding: 10px 8px;
+  border-bottom: 1px solid var(--hairline);
+}
+
+.mono {
+  font-family: var(--mono);
+}

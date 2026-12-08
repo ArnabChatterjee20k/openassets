@@ -94,7 +94,7 @@ claude mcp add --transport http openassets https://openassets-mcp.sgp.appwrite.r
 - `search_assets({ query, kind?, since?, limit? })` returns the best matches with a score, kit palette, editable fields with defaults, variants and an editor link. When nothing is relevant, it returns the closest few marked `weak_match`.
 - `get_asset({ id })` returns the same details plus the asset's `index.tsx` source.
 
-### Gallery search
+### Site search
 
 The search box on the home page calls the same function at `GET /search?q=&kind=&limit=`. That route is public and returns ranked asset ids. It runs two queries in parallel and merges them by rank (reciprocal-rank fusion):
 
@@ -104,6 +104,23 @@ The search box on the home page calls the same function at `GET /search?q=&kind=
 If one side fails, the other side's results come back marked `degraded`. On the site (`src/site/useHybridSearch.ts`), the local keyword search shows instantly and stays on screen whenever the call fails. The hook debounces (350ms, 3+ characters), throttles (≥800ms between requests), cancels superseded requests, times out after 5s, caches recent answers, and stops calling for 60s after two failures or a `429`. `VITE_SEARCH_URL` points it elsewhere; setting it to an empty string turns it off.
 
 The Appwrite Firewall rate-limits the function per IP: `GET /search` uses a token bucket (120/min sustained, bursts of 60), MCP `POST` uses a token bucket (120/min, bursts of 60), and everything else uses a sliding window (60/min).
+
+### Gallery: saved assets, searchable from an agent
+
+Signed-in visitors (Appwrite email + password) press ♥ on any asset to save it to their gallery at `#/gallery`. The gallery has the same hybrid search, limited to their saves, and the MCP server can read it with a personal token:
+
+```bash
+claude mcp add --transport http openassets https://openassets-mcp.sgp.appwrite.run/ --header "Authorization: Bearer oa_…"
+```
+
+- `list_gallery({ kind?, limit? })` lists the saved assets, newest first.
+- `search_gallery({ query, kind?, limit? })` runs hybrid search over the saved assets only.
+- Without a token these two tools return an error that explains how to connect. `search_assets` and `get_asset` stay public.
+
+How it fits together:
+- **TablesDB `openassets.saves`** (`userId`, `assetId`, unique on both). The browser creates and deletes rows itself; each row gets read/delete for its owner only. The function counts a row for a user only if that user can read it, so nobody can plant saves in someone else's gallery.
+- **TablesDB `openassets.mcp_tokens`**. Tokens are minted by `POST /tokens` on the function, which checks the user's Appwrite JWT, stores only the SHA-256 of the token, and returns the token once. Owners list and revoke their tokens on the gallery page (row permissions), up to 10 per user.
+- **Function routes**: `GET /search?scope=gallery` and `POST /tokens` take `Authorization: Bearer <JWT>`. MCP gallery tools take `Authorization: Bearer oa_…`. The function's key needs the `rows.read` and `rows.write` scopes.
 
 `pnpm index` keeps the index in sync. It runs as its own `index` job in `daily.yml`, right after a kit is committed to `main`, and nothing depends on that job, so an Appwrite problem never blocks the deploy. After hand edits to `drops/`, run it yourself. It re-embeds only the assets that changed. It needs the `APPWRITE_API_KEY` secret. Locally, put the key in `.env.local` and run `set -a; . ./.env.local; set +a; pnpm index`. Function tests: `cd functions/asset-mcp && npm test`.
 

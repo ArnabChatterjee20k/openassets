@@ -66,6 +66,7 @@
     "@remotion/three": "4.0.539",
     "@remotion/web-renderer": "4.0.539",
     "@resvg/resvg-js": "^2.6.2",
+    "appwrite": "^30.0.0",
     "html-to-image": "^1.11.13",
     "mediabunny": "1.62.0",
     "react": "^19.3.1",

@@ -8,6 +8,8 @@ import { fuse, queryTerms } from './hybrid.js';
 const MAX_DISTANCE = Number(process.env.MAX_DISTANCE ?? 0.4);
 /** Small boost per query word that exactly matches a tag or the kind. */
 const TAG_BONUS = 0.02;
+/** Most ids per `equal('$id', …)` filter: 100 × 35 chars stays under the 4096-char query cap. */
+const MAX_ID_FILTER = 100;
 
 export const docId = (assetId) => createHash('sha1').update(assetId).digest('hex').slice(0, 32);
 
@@ -67,9 +69,19 @@ export function createBackend({ endpoint, projectId, apiKey, databaseId, collect
    * other; both failing throws. Returns ids + scores only (the site has the
    * rest locally).
    */
-  async function hybridSearch({ query, kind, limit }) {
+  async function hybridSearch({ query, kind, limit, ids, detail = false }) {
     const terms = queryTerms(query);
-    const kindFilter = kind ? [Query.equal('metadata.kind', [kind])] : [];
+    // Gallery search: only these asset ids. Up to 100 go into the query as
+    // 32-char doc ids (one query string is capped at 4096 chars); beyond that
+    // fetch wider and filter afterwards.
+    const only = ids ? new Set(ids) : null;
+    if (only && !only.size) return { mode: 'hybrid', results: [] };
+    const inDb = only && only.size <= MAX_ID_FILTER;
+    const kindFilter = [
+      ...(kind ? [Query.equal('metadata.kind', [kind])] : []),
+      ...(inDb ? [Query.equal('$id', [...only].map(docId))] : []),
+    ];
+    const width = only && !inDb ? 200 : 100;
     const select = Query.select(['$id', 'metadata']);
 
     const vectorSide = async () => {
@@ -78,9 +90,11 @@ export function createBackend({ endpoint, projectId, apiKey, databaseId, collect
       if (e.error) throw new Error(`embedding failed: ${e.error}`);
       const res = await vdb.createQuery({
         databaseId, collectionId, total: false,
-        queries: [Query.vectorCosine('embeddings', e.embedding), ...kindFilter, select, Query.limit(Math.max(limit * 2, 24))],
+        queries: [Query.vectorCosine('embeddings', e.embedding), ...kindFilter, select, Query.limit(only && !inDb ? width : Math.max(limit * 2, 24))],
       });
-      return res.documents.map((d) => ({ m: d.metadata ?? {}, distance: Number(d.$distance ?? 1) }));
+      return res.documents
+        .map((d) => ({ m: d.metadata ?? {}, distance: Number(d.$distance ?? 1) }))
+        .filter((h) => !only || only.has(h.m.id));
     };
 
     // `equal` is exact on scalars. `contains` on the tags array is a substring
@@ -98,10 +112,10 @@ export function createBackend({ endpoint, projectId, apiKey, databaseId, collect
             ...terms.tagTerms.map((t) => Query.contains('metadata.tags', [t])),
           ]),
           select,
-          Query.limit(100),
+          Query.limit(width),
         ],
       });
-      return res.documents.map((d) => ({ m: d.metadata ?? {} }));
+      return res.documents.map((d) => ({ m: d.metadata ?? {} })).filter((d) => !only || only.has(d.m.id));
     };
 
     const [v, k] = await Promise.allSettled([vectorSide(), metaSide()]);
@@ -116,8 +130,28 @@ export function createBackend({ endpoint, projectId, apiKey, databaseId, collect
         score: Math.round(r.score * 10000) / 10000,
         ...(r.distance !== undefined ? { distance: r.distance } : {}),
         ...(r.exact ? { exact: r.exact } : {}),
+        ...(detail ? shape(r.m) : {}),
       })),
     };
+  }
+
+  /** Full details for these asset ids, in the given order (missing ones skipped). */
+  async function describe(ids, { kind } = {}) {
+    const byId = new Map();
+    for (let i = 0; i < ids.length; i += MAX_ID_FILTER) {
+      const chunk = ids.slice(i, i + MAX_ID_FILTER);
+      const res = await vdb.listDocuments({
+        databaseId, collectionId, total: false,
+        queries: [
+          Query.equal('$id', chunk.map(docId)),
+          ...(kind ? [Query.equal('metadata.kind', [kind])] : []),
+          Query.select(['$id', 'metadata']),
+          Query.limit(MAX_ID_FILTER),
+        ],
+      });
+      for (const d of res.documents) if (d.metadata?.id) byId.set(d.metadata.id, d.metadata);
+    }
+    return ids.filter((id) => byId.has(id)).map((id) => shape(byId.get(id)));
   }
 
   async function getAsset(id) {
@@ -134,5 +168,5 @@ export function createBackend({ endpoint, projectId, apiKey, databaseId, collect
     return { ...shape(doc.metadata), source_path: `drops/${id}/index.tsx`, source };
   }
 
-  return { search, hybridSearch, getAsset };
+  return { search, hybridSearch, describe, getAsset };
 }

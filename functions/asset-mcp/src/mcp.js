@@ -18,7 +18,8 @@ export const normalizeKind = (k) => {
 export const ASSET_ID_RE = /^\d{4}-\d{2}-\d{2}(?:-\d+)?\/[a-z0-9]+\/[a-z0-9-]+$/;
 
 const INSTRUCTIONS = `OpenAssets is a library of parametric, editable design assets (SVG icons, hand-drawn stickers, 3D icons, 3D project cards, social banners, Remotion video templates, isometric animated scenes), grouped into themed kits.
-Use search_assets with a natural-language description of what you need (subject, mood, use case, style); filter by kind when you know it. Each hit includes the editable fields with defaults, variants and an editor URL where a human can customise and download it. Call get_asset for the full React/TSX source of one asset.`;
+Use search_assets with a natural-language description of what you need (subject, mood, use case, style); filter by kind when you know it. Each hit includes the editable fields with defaults, variants and an editor URL where a human can customise and download it. Call get_asset for the full React/TSX source of one asset.
+When the user refers to assets they saved ("my gallery", "the ones I liked"), use list_gallery / search_gallery; these need the user's personal token.`;
 
 export const TOOLS = [
   {
@@ -49,7 +50,40 @@ export const TOOLS = [
     },
     annotations: { readOnlyHint: true, openWorldHint: false },
   },
+  {
+    name: 'list_gallery',
+    title: 'List my gallery',
+    description:
+      'The assets the signed-in user saved to their OpenAssets gallery, newest first, with the same details as search_assets. Needs a personal token (Authorization: Bearer oa_…).',
+    inputSchema: {
+      type: 'object',
+      properties: {
+        kind: { type: 'string', enum: KINDS, description: 'Only return saved assets of this kind.' },
+        limit: { type: 'integer', minimum: 1, maximum: 100, default: 50 },
+      },
+    },
+    annotations: { readOnlyHint: true, openWorldHint: false },
+  },
+  {
+    name: 'search_gallery',
+    title: 'Search my gallery',
+    description:
+      'Hybrid (semantic + exact tag/slug) search over only the assets the signed-in user saved. Use when they say "from my gallery", "something I saved", etc. Needs a personal token (Authorization: Bearer oa_…).',
+    inputSchema: {
+      type: 'object',
+      properties: {
+        query: { type: 'string', description: 'What to look for among the saved assets.' },
+        kind: { type: 'string', enum: KINDS, description: 'Only return assets of this kind.' },
+        limit: { type: 'integer', minimum: 1, maximum: 25, default: 8 },
+      },
+      required: ['query'],
+    },
+    annotations: { readOnlyHint: true, openWorldHint: false },
+  },
 ];
+
+export const GALLERY_AUTH_HELP =
+  'Gallery tools need your personal OpenAssets token. Sign in on the site, open "Gallery", create an MCP token, then reconnect: claude mcp add --transport http openassets <url> --header "Authorization: Bearer oa_…"';
 
 const rpcError = (id, code, message) => ({ jsonrpc: '2.0', id: id ?? null, error: { code, message } });
 const ok = (id, result) => ({ jsonrpc: '2.0', id, result });
@@ -76,6 +110,27 @@ async function callTool(name, args = {}, deps) {
       ...(weak ? { note: 'No strong matches; these are the closest assets but probably not what was asked for.' } : {}),
       results,
     });
+  }
+  if (name === 'list_gallery' || name === 'search_gallery') {
+    let kind;
+    if (args.kind) {
+      kind = normalizeKind(args.kind);
+      if (!kind) return toolError(`Unknown kind "${args.kind}". Use one of: ${KINDS.join(', ')}.`);
+    }
+    const query = typeof args.query === 'string' ? args.query.trim() : '';
+    if (name === 'search_gallery' && !query) return toolError('`query` is required.');
+    if (query.length > 1000) return toolError('`query` is too long (max 1000 chars).');
+    const user = await deps.mcpUser?.();
+    if (!user) return toolError(GALLERY_AUTH_HELP);
+    const ids = await deps.savedIds(user.id);
+    if (name === 'list_gallery') {
+      const limit = Math.min(100, Math.max(1, Number.parseInt(args.limit ?? 50, 10) || 50));
+      const results = (await deps.describe(ids, { kind })).slice(0, limit);
+      return toolResult({ saved: ids.length, count: results.length, results });
+    }
+    const limit = Math.min(25, Math.max(1, Number.parseInt(args.limit ?? 8, 10) || 8));
+    const out = await deps.hybridSearch({ query, kind, limit, ids, detail: true });
+    return toolResult({ query, saved: ids.length, count: out.results.length, results: out.results });
   }
   if (name === 'get_asset') {
     const id = typeof args.id === 'string' ? args.id.trim().replace(/^\/+|\/+$/g, '').replace(/\/index\.tsx$/, '') : '';
