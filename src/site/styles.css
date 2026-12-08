@@ -783,32 +783,28 @@ button.ghost {
   cursor: default;
 }
 
-/* On cards: a small round heart over the preview, opposite the kind tag. */
+/* On cards: a small, always-visible Save pill in the footer, beside the title. */
+.card-meta:has(.save-btn) {
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: center;
+  column-gap: 12px;
+}
+
+.card-info {
+  display: grid;
+  gap: 4px;
+  min-width: 0;
+}
+
 .save-btn.compact {
-  position: absolute;
-  top: 8px;
-  right: 8px;
-  z-index: 2;
-  width: 30px;
-  height: 30px;
-  padding: 0;
-  justify-content: center;
-  background: rgba(10, 10, 10, 0.72);
-  opacity: 0;
-  transition: opacity 0.15s, border-color 0.15s;
+  padding: 4px 10px;
+  font-size: 12px;
+  gap: 6px;
 }
 
-.card:hover .save-btn.compact,
-.card:focus-within .save-btn.compact,
-.save-btn.compact.on,
-.save-btn.compact:focus-visible {
-  opacity: 1;
-}
-
-@media (hover: none) {
-  .save-btn.compact {
-    opacity: 1;
-  }
+.save-btn.compact svg {
+  width: 14px;
+  height: 14px;
 }
 
 .nav-account {

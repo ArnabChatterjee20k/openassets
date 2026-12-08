@@ -120,18 +120,20 @@ export function AssetCard({ asset, showKit = true }: { asset: AssetRef; showKit?
     >
       <div className="card-preview">
         <span className="card-tag">{KIND_LABELS[asset.kind]}</span>
-        <SaveButton id={asset.id} compact />
         {error ? <div className="card-error">Failed to load</div> : mod ? <LivePreview id={asset.id} mod={mod} hover={hover} /> : <div className="skeleton" />}
       </div>
       <div className="card-meta">
-        <div className="card-title">
-          <span>{mod?.meta.name ?? asset.slug.replace(/-/g, ' ')}</span>
-          {mod && <span className="muted">{Object.keys(mod.variants).length + 1}</span>}
+        <div className="card-info">
+          <div className="card-title">
+            <span>{mod?.meta.name ?? asset.slug.replace(/-/g, ' ')}</span>
+            {mod && <span className="muted">{Object.keys(mod.variants).length + 1}</span>}
+          </div>
+          <span className="eyebrow-sm">
+            {mod?.meta.category ? `${mod.meta.category} · ` : ''}
+            {showKit && kit ? kit.theme : `${Object.keys(mod?.variants ?? {}).length + 1} variants`}
+          </span>
         </div>
-        <span className="eyebrow-sm">
-          {mod?.meta.category ? `${mod.meta.category} · ` : ''}
-          {showKit && kit ? kit.theme : `${Object.keys(mod?.variants ?? {}).length + 1} variants`}
-        </span>
+        <SaveButton id={asset.id} compact />
       </div>
     </a>
   );

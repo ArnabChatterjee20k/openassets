@@ -2,7 +2,7 @@ import { useState, type MouseEvent } from 'react';
 import { useAccount } from './account';
 import { href } from './router';
 
-/** ♥ toggle that adds an asset to the user's gallery. Signed out, it goes to log in and comes back. */
+/** ♥ Save toggle that adds an asset to the user's gallery. Signed out, it goes to log in and comes back. */
 export function SaveButton({ id, compact = false }: { id: string; compact?: boolean }) {
   const { user, isSaved, toggleSave } = useAccount();
   const [busy, setBusy] = useState(false);
@@ -46,7 +46,7 @@ export function SaveButton({ id, compact = false }: { id: string; compact?: bool
           strokeLinejoin="round"
         />
       </svg>
-      {!compact && <span>{saved ? 'Saved' : 'Save'}</span>}
+      <span>{saved ? 'Saved' : 'Save'}</span>
     </button>
   );
 }
