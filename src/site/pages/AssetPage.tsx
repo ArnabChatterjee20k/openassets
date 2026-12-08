@@ -7,6 +7,7 @@ import { canvasToPng, download, iconSvg, nodeToPng, sceneToGlb, slugify, svgToPn
 import { STICKER_LOOP } from '@/kit/sketch';
 import { ControlPanel } from '../editor/ControlPanel';
 import { href, replaceQuery } from '../router';
+import { SaveButton } from '../SaveButton';
 import { useAsset } from '../useAsset';
 
 import { dropInfo } from '@/lib/registry';
@@ -206,6 +207,9 @@ function Editor({ id, mod, query }: { id: string; mod: AssetModule; query: URLSe
         <h1 className="display-md">
           {mod.meta.name} {mod.meta.category && <span className="chip">{mod.meta.category}</span>}
         </h1>
+        <div className="row" style={{ margin: '8px 0' }}>
+          <SaveButton id={id} />
+        </div>
         {mod.meta.description && <p className="muted">{mod.meta.description}</p>}
 
         <div className={`stage stage-${kind}`}>

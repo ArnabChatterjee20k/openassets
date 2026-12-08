@@ -8,6 +8,7 @@ import { beamLight, type BeamParams } from '@/kit/beam';
 import { LazyPlayer as Player, LazyScene3D as Scene3D, LazyThumbnail as Thumbnail, loadOffscreen3d } from '@/renderers/lazy';
 import { href } from './router';
 import { useAsset } from './useAsset';
+import { SaveButton } from './SaveButton';
 
 /** True once the element has come near the viewport (and stays true). */
 function useInView<T extends Element>() {
@@ -119,6 +120,7 @@ export function AssetCard({ asset, showKit = true }: { asset: AssetRef; showKit?
     >
       <div className="card-preview">
         <span className="card-tag">{KIND_LABELS[asset.kind]}</span>
+        <SaveButton id={asset.id} compact />
         {error ? <div className="card-error">Failed to load</div> : mod ? <LivePreview id={asset.id} mod={mod} hover={hover} /> : <div className="skeleton" />}
       </div>
       <div className="card-meta">
