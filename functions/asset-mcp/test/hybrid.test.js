@@ -68,6 +68,25 @@ test('fuse: either side alone still ranks', () => {
   assert.equal(fuse([{ m: rainCloud, distance: 0.2 }], [], queryTerms('rain')).length, 1);
 });
 
+test('fuse: nothing relevant falls back to the closest few, flagged weak', () => {
+  const far = [rainCloud, umbrella, landing, training].map((m, i) => ({ m, distance: 0.44 + i * 0.01 }));
+  const out = fuse(far, [], queryTerms('picture'), { fallbackLimit: 3 });
+  assert.deepEqual(out.map((r) => r.m.id), [rainCloud.id, umbrella.id, landing.id]);
+  assert.ok(out.every((r) => r.weak && r.distance >= 0.44));
+  assert.ok(out[0].score > out[1].score);
+  assert.equal(fuse(far, [], queryTerms('picture'), { limit: 2 }).length, 2);
+});
+
+test('fuse: no weak fallback once anything is strong or exact', () => {
+  const far = [{ m: landing, distance: 0.45 }, { m: training, distance: 0.46 }];
+  const strong = fuse([{ m: umbrella, distance: 0.3 }, ...far], [], queryTerms('umbrella'));
+  assert.deepEqual(strong.map((r) => r.m.id), [umbrella.id]);
+  const exact = fuse(far, [{ m: landing }], queryTerms('landing page'));
+  assert.deepEqual(exact.map((r) => r.m.id), [landing.id]);
+  assert.ok(!strong[0].weak && !exact[0].weak);
+  assert.deepEqual(fuse([], [], queryTerms('picture')), []);
+});
+
 test('handleSearch validates and normalises', async () => {
   const calls = [];
   const deps = { hybridSearch: async (a) => (calls.push(a), { mode: 'hybrid', results: [{ id: 'x', score: 1 }] }) };

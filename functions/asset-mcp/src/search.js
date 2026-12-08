@@ -122,14 +122,18 @@ export function createBackend({ endpoint, projectId, apiKey, databaseId, collect
     if (v.status === 'rejected' && k.status === 'rejected') throw v.reason;
     const degraded = v.status === 'rejected' ? 'metadata-only' : k.status === 'rejected' ? 'vector-only' : undefined;
     const fused = fuse(v.value ?? [], k.value ?? [], terms, { maxDistance: MAX_DISTANCE, limit });
+    const closest = fused.length > 0 && fused.every((r) => r.weak);
     return {
       mode: degraded ?? 'hybrid',
+      // 'closest': nothing cleared the relevance bar; these are just the nearest few.
+      match: closest ? 'closest' : 'strong',
       ...(degraded ? { error: String((v.reason ?? k.reason)?.message ?? 'search side failed') } : {}),
       results: fused.map((r) => ({
         id: r.m.id,
         score: Math.round(r.score * 10000) / 10000,
         ...(r.distance !== undefined ? { distance: r.distance } : {}),
         ...(r.exact ? { exact: r.exact } : {}),
+        ...(r.weak ? { weak: true } : {}),
         ...(detail ? shape(r.m) : {}),
       })),
     };
