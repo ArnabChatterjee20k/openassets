@@ -56,11 +56,16 @@ export function Home({ query }: { query: URLSearchParams }) {
     const ranked = hybrid.ids
       .map((id) => assetById.get(id))
       .filter((a): a is AssetRef => !!a && (kind === 'all' || a.kind === kind));
-    // Local matches the index doesn't have yet (e.g. a kit not indexed so far) go after.
+    // Weak "closest" hits go after the local keyword matches; otherwise local
+    // matches the index doesn't have yet (e.g. a kit not indexed so far) go after.
+    if (hybrid.closest) {
+      const local = new Set(localResults.map((a) => a.id));
+      return [...localResults, ...ranked.filter((a) => !local.has(a.id))];
+    }
     const seen = new Set(ranked.map((a) => a.id));
     return [...ranked, ...localResults.filter((a) => !seen.has(a.id))];
   }, [hybrid, localResults, kind]);
-  const searchLabel = hybrid.status === 'ready' ? 'semantic' : hybrid.status === 'loading' ? 'searching…' : '';
+  const searchLabel = hybrid.status === 'ready' ? (hybrid.closest ? 'closest matches' : 'semantic') : hybrid.status === 'loading' ? 'searching…' : '';
 
   if (!latest) return <p className="muted">No kits yet.</p>;
   const picks = heroPicks(assetsForDrop(latest.date));

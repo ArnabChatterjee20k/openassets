@@ -59,9 +59,15 @@ const RRF_K = 60;
  * ({ m }) by reciprocal rank. Candidates without an exact hit are dropped.
  * Vector hits past `maxDistance` only survive when they also matched
  * exactly, so unrelated nearest neighbours don't pad the list.
- * Returns [{ m, score, distance?, exact? }] best first.
+ *
+ * When that leaves nothing, the closest `fallbackLimit` vector hits come back
+ * flagged `weak`. Distance can't tell "related" from "unrelated" past the
+ * cutoff (gibberish lands about as close as a real but loose query), so the
+ * caller gets the nearest few and can present them as closest matches
+ * rather than an empty page.
+ * Returns [{ m, score, distance?, exact?, weak? }] best first.
  */
-export function fuse(vectorHits, metaDocs, terms, { maxDistance = 0.4, limit = 24 } = {}) {
+export function fuse(vectorHits, metaDocs, terms, { maxDistance = 0.4, limit = 24, fallbackLimit = 6 } = {}) {
   const byId = new Map();
   const entry = (m) => {
     if (!byId.has(m.id)) byId.set(m.id, { m, score: 0 });
@@ -84,6 +90,15 @@ export function fuse(vectorHits, metaDocs, terms, { maxDistance = 0.4, limit = 2
     e.distance = Math.round(h.distance * 1000) / 1000;
     e.score += 1 / (RRF_K + i + 1);
   });
+
+  if (!byId.size) {
+    return vectorHits.slice(0, Math.min(fallbackLimit, limit)).map((h, i) => ({
+      m: h.m,
+      score: 1 / (RRF_K + i + 1),
+      distance: Math.round(h.distance * 1000) / 1000,
+      weak: true,
+    }));
+  }
 
   return [...byId.values()].sort((a, b) => b.score - a.score).slice(0, limit);
 }

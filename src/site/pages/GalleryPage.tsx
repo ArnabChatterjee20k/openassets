@@ -33,6 +33,10 @@ export function GalleryPage() {
     if (hybrid.status !== 'ready') return localResults;
     const mine = new Set(saved);
     const ranked = hybrid.ids.filter((id) => mine.has(id)).map((id) => assetById.get(id)).filter((a): a is AssetRef => !!a);
+    if (hybrid.closest) {
+      const local = new Set(localResults.map((a) => a.id));
+      return [...localResults, ...ranked.filter((a) => !local.has(a.id))];
+    }
     const seen = new Set(ranked.map((a) => a.id));
     return [...ranked, ...localResults.filter((a) => !seen.has(a.id))];
   }, [hybrid, localResults, saved]);
@@ -66,7 +70,7 @@ export function GalleryPage() {
           </div>
           <span className="eyebrow-sm">
             {savesReady ? `${results.length} of ${savedAssets.length} saved` : 'Loading…'}
-            {hybrid.status === 'ready' ? ' · semantic' : hybrid.status === 'loading' ? ' · searching…' : ''}
+            {hybrid.status === 'ready' ? (hybrid.closest ? ' · closest matches' : ' · semantic') : hybrid.status === 'loading' ? ' · searching…' : ''}
           </span>
         </div>
         {savedAssets.length > 0 && (

@@ -44,18 +44,22 @@ export interface GalleryScope {
 export interface HybridState {
   status: HybridStatus;
   ids: string[];
+  /** Nothing cleared the server's relevance bar: `ids` are only the nearest few. Rank them after local matches. */
+  closest?: boolean;
 }
 
-const cache = new Map<string, string[]>();
+type Answer = { ids: string[]; closest: boolean };
+
+const cache = new Map<string, Answer>();
 let lastRequestAt = 0;
 let failures = 0;
 let breakerOpenUntil = 0;
 
 const normalize = (q: string) => q.trim().toLowerCase().replace(/\s+/g, ' ');
 
-function remember(key: string, ids: string[]) {
+function remember(key: string, answer: Answer) {
   cache.delete(key);
-  cache.set(key, ids);
+  cache.set(key, answer);
   if (cache.size > CACHE_SIZE) cache.delete(cache.keys().next().value!);
 }
 
@@ -66,7 +70,7 @@ class RateLimited extends Error {
   }
 }
 
-async function fetchHybrid(query: string, kind: Kind | 'all', signal: AbortSignal, gallery?: GalleryScope): Promise<string[]> {
+async function fetchHybrid(query: string, kind: Kind | 'all', signal: AbortSignal, gallery?: GalleryScope): Promise<Answer> {
   const url = new URL(SEARCH_URL);
   url.searchParams.set('q', query);
   if (kind !== 'all') url.searchParams.set('kind', kind);
@@ -79,9 +83,10 @@ async function fetchHybrid(query: string, kind: Kind | 'all', signal: AbortSigna
   const res = await fetch(url, { signal, headers });
   if (res.status === 429) throw new RateLimited(Number(res.headers.get('Retry-After')) || 0);
   if (!res.ok) throw new Error(`search ${res.status}`);
-  const body = (await res.json()) as { results?: { id?: unknown }[] };
+  const body = (await res.json()) as { results?: { id?: unknown }[]; match?: unknown };
   if (!Array.isArray(body.results)) throw new Error('bad search response');
-  return body.results.map((r) => r.id).filter((id): id is string => typeof id === 'string');
+  const ids = body.results.map((r) => r.id).filter((id): id is string => typeof id === 'string');
+  return { ids, closest: body.match === 'closest' };
 }
 
 const OFF: HybridState = { status: 'off', ids: [] };
@@ -102,7 +107,7 @@ export function useHybridSearch(rawQuery: string, kind: Kind | 'all', gallery?: 
     const hit = cache.get(key);
     if (hit) {
       remember(key, hit);
-      setState({ status: 'ready', ids: hit });
+      setState({ status: 'ready', ...hit });
       return;
     }
 
@@ -121,10 +126,10 @@ export function useHybridSearch(rawQuery: string, kind: Kind | 'all', gallery?: 
         controller.abort();
       }, TIMEOUT_MS);
       try {
-        const ids = await fetchHybrid(query, kind, controller.signal, gallery);
+        const answer = await fetchHybrid(query, kind, controller.signal, gallery);
         failures = 0;
-        remember(key, ids);
-        setState({ status: 'ready', ids });
+        remember(key, answer);
+        setState({ status: 'ready', ...answer });
       } catch (e) {
         // Superseded by a newer query or unmounted: not a backend failure.
         if (controller.signal.aborted && !timedOut) return;
@@ -153,5 +158,5 @@ export function useHybridSearch(rawQuery: string, kind: Kind | 'all', gallery?: 
 
   if (!eligible) return OFF;
   if (state.key !== key) return { status: 'loading', ids: [] };
-  return { status: state.status, ids: state.ids };
+  return { status: state.status, ids: state.ids, closest: state.closest };
 }
