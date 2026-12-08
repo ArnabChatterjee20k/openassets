@@ -1,6 +1,7 @@
 // Appwrite-backed search + lookup used by the MCP tools.
 import { Client, Embeddings, EmbeddingModel, Query, VectorsDB } from 'node-appwrite';
 import { createHash } from 'node:crypto';
+import { fuse, queryTerms } from './hybrid.js';
 
 /** Cosine distance above which a hit is considered unrelated and dropped. */
 // Measured on the live index: on-topic hits sit at ≤0.36, unrelated queries at ≥0.42.
@@ -60,6 +61,65 @@ export function createBackend({ endpoint, projectId, apiKey, databaseId, collect
     return strong.length ? out(strong, false) : out(ranked.slice(0, Math.min(3, limit)), true);
   }
 
+  /**
+   * Hybrid search for the site: vector similarity and exact metadata matches
+   * run in parallel and are fused by rank. One side failing degrades to the
+   * other; both failing throws. Returns ids + scores only (the site has the
+   * rest locally).
+   */
+  async function hybridSearch({ query, kind, limit }) {
+    const terms = queryTerms(query);
+    const kindFilter = kind ? [Query.equal('metadata.kind', [kind])] : [];
+    const select = Query.select(['$id', 'metadata']);
+
+    const vectorSide = async () => {
+      const emb = await embeddings.createTextEmbeddings({ texts: [`search_query: ${query}`], model: EmbeddingModel.Nomicembedtext });
+      const e = emb.embeddings[0];
+      if (e.error) throw new Error(`embedding failed: ${e.error}`);
+      const res = await vdb.createQuery({
+        databaseId, collectionId, total: false,
+        queries: [Query.vectorCosine('embeddings', e.embedding), ...kindFilter, select, Query.limit(Math.max(limit * 2, 24))],
+      });
+      return res.documents.map((d) => ({ m: d.metadata ?? {}, distance: Number(d.$distance ?? 1) }));
+    };
+
+    // `equal` is exact on scalars. `contains` on the tags array is a substring
+    // match and only honours its first value, so: one value per contains, and
+    // exactScore() later keeps only true tag hits ("rain" ≠ "training").
+    const metaSide = async () => {
+      if (!terms.tokens.length) return [];
+      const res = await vdb.listDocuments({
+        databaseId, collectionId, total: false,
+        queries: [
+          ...kindFilter,
+          Query.or([
+            Query.equal('metadata.slug', terms.slugs),
+            Query.equal('metadata.category', terms.categories),
+            ...terms.tagTerms.map((t) => Query.contains('metadata.tags', [t])),
+          ]),
+          select,
+          Query.limit(100),
+        ],
+      });
+      return res.documents.map((d) => ({ m: d.metadata ?? {} }));
+    };
+
+    const [v, k] = await Promise.allSettled([vectorSide(), metaSide()]);
+    if (v.status === 'rejected' && k.status === 'rejected') throw v.reason;
+    const degraded = v.status === 'rejected' ? 'metadata-only' : k.status === 'rejected' ? 'vector-only' : undefined;
+    const fused = fuse(v.value ?? [], k.value ?? [], terms, { maxDistance: MAX_DISTANCE, limit });
+    return {
+      mode: degraded ?? 'hybrid',
+      ...(degraded ? { error: String((v.reason ?? k.reason)?.message ?? 'search side failed') } : {}),
+      results: fused.map((r) => ({
+        id: r.m.id,
+        score: Math.round(r.score * 10000) / 10000,
+        ...(r.distance !== undefined ? { distance: r.distance } : {}),
+        ...(r.exact ? { exact: r.exact } : {}),
+      })),
+    };
+  }
+
   async function getAsset(id) {
     let doc;
     try {
@@ -74,5 +134,5 @@ export function createBackend({ endpoint, projectId, apiKey, databaseId, collect
     return { ...shape(doc.metadata), source_path: `drops/${id}/index.tsx`, source };
   }
 
-  return { search, getAsset };
+  return { search, hybridSearch, getAsset };
 }

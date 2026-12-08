@@ -3,6 +3,7 @@ import { allAssets, assetsForDrop, drops } from '@/lib/registry';
 import { DIR_KINDS, KIND_DIRS, KIND_LABELS, type AssetRef, type Kind } from '@/lib/types';
 import { AssetCard } from '../AssetCard';
 import { href, replaceQuery } from '../router';
+import { useHybridSearch } from '../useHybridSearch';
 
 export function Palette({ colors }: { colors: string[] }) {
   return (
@@ -16,6 +17,7 @@ export function Palette({ colors }: { colors: string[] }) {
 
 const FILTERS: (Kind | 'all')[] = ['all', 'scene', 'card3d', 'icon3d', 'video', 'banner', 'sticker', 'icon'];
 const humanize = (slug: string) => slug.replace(/-/g, ' ');
+const assetById = new Map(allAssets.map((a) => [a.id, a]));
 
 /** One representative asset per kind, for the hero mosaic. */
 function heroPicks(assets: AssetRef[]) {
@@ -37,7 +39,8 @@ export function Home({ query }: { query: URLSearchParams }) {
     if (query.get('view') === 'kits') kitsRef.current?.scrollIntoView({ behavior: 'smooth', block: 'start' });
   }, [kindParam, query]);
 
-  const results = useMemo(() => {
+  // Instant local keyword match: shown while hybrid search loads, and whenever it fails.
+  const localResults = useMemo(() => {
     const needle = q.trim().toLowerCase();
     return allAssets.filter((a) => {
       if (kind !== 'all' && a.kind !== kind) return false;
@@ -46,6 +49,18 @@ export function Home({ query }: { query: URLSearchParams }) {
       return `${humanize(a.slug)} ${KIND_LABELS[a.kind]} ${kit?.theme ?? ''}`.toLowerCase().includes(needle);
     });
   }, [kind, q]);
+
+  const hybrid = useHybridSearch(q, kind);
+  const results = useMemo(() => {
+    if (hybrid.status !== 'ready') return localResults;
+    const ranked = hybrid.ids
+      .map((id) => assetById.get(id))
+      .filter((a): a is AssetRef => !!a && (kind === 'all' || a.kind === kind));
+    // Local matches the index doesn't have yet (e.g. a kit not indexed so far) go after.
+    const seen = new Set(ranked.map((a) => a.id));
+    return [...ranked, ...localResults.filter((a) => !seen.has(a.id))];
+  }, [hybrid, localResults, kind]);
+  const searchLabel = hybrid.status === 'ready' ? 'semantic' : hybrid.status === 'loading' ? 'searching…' : '';
 
   if (!latest) return <p className="muted">No kits yet.</p>;
   const picks = heroPicks(assetsForDrop(latest.date));
@@ -88,7 +103,9 @@ export function Home({ query }: { query: URLSearchParams }) {
             <span className="eyebrow">Library</span>
             <h2 className="display-md">Browse assets</h2>
           </div>
-          <span className="eyebrow-sm">{results.length} results</span>
+          <span className="eyebrow-sm">
+            {results.length} results{searchLabel ? ` · ${searchLabel}` : ''}
+          </span>
         </div>
         <div className="filters">
           {FILTERS.map((f) => (

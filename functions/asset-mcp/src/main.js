@@ -3,6 +3,7 @@
 import { timingSafeEqual } from 'node:crypto';
 import { handleMcp, SERVER_INFO } from './mcp.js';
 import { createBackend } from './search.js';
+import { handleSearch } from './rest.js';
 
 const env = (k, d) => process.env[k] || d;
 
@@ -18,8 +19,25 @@ const tokenOk = (header, token) => {
   return got.length === want.length && timingSafeEqual(got, want);
 };
 
+const backend = (key) =>
+  createBackend({
+    endpoint: env('APPWRITE_FUNCTION_API_ENDPOINT', 'https://sgp.cloud.appwrite.io/v1'),
+    projectId: env('APPWRITE_FUNCTION_PROJECT_ID'),
+    apiKey: key || env('APPWRITE_API_KEY'),
+    databaseId: env('APPWRITE_VECTORS_DB_ID', '6b0916d1002167a51011'),
+    collectionId: env('APPWRITE_VECTORS_COLLECTION_ID', 'assets'),
+    siteUrl: env('SITE_URL', 'https://arnabchatterjee20k.github.io/openassets/'),
+    sourceBase: env('SOURCE_BASE_URL', 'https://raw.githubusercontent.com/ArnabChatterjee20k/openassets/main/'),
+  });
+
 export default async ({ req, res, log, error }) => {
   if (req.method === 'OPTIONS') return res.text('', 204, CORS);
+
+  // Site search (public, read-only): GET /search?q=&kind=&limit=
+  if (req.method === 'GET' && String(req.path ?? '').replace(/\/+$/, '') === '/search') {
+    const out = await handleSearch(req.query ?? {}, { ...backend(req.headers['x-appwrite-key']), logError: (e) => error(String(e?.stack ?? e)) });
+    return res.json(out.body, out.status, { ...CORS, ...out.headers });
+  }
 
   const token = env('MCP_TOKEN');
   if (token && !tokenOk(req.headers['authorization'], token)) {
@@ -41,17 +59,7 @@ export default async ({ req, res, log, error }) => {
     return res.json({ jsonrpc: '2.0', id: null, error: { code: -32700, message: 'Parse error' } }, 400, CORS);
   }
 
-  const backend = createBackend({
-    endpoint: env('APPWRITE_FUNCTION_API_ENDPOINT', 'https://sgp.cloud.appwrite.io/v1'),
-    projectId: env('APPWRITE_FUNCTION_PROJECT_ID'),
-    apiKey: req.headers['x-appwrite-key'] || env('APPWRITE_API_KEY'),
-    databaseId: env('APPWRITE_VECTORS_DB_ID', '6b0916d1002167a51011'),
-    collectionId: env('APPWRITE_VECTORS_COLLECTION_ID', 'assets'),
-    siteUrl: env('SITE_URL', 'https://arnabchatterjee20k.github.io/openassets/'),
-    sourceBase: env('SOURCE_BASE_URL', 'https://raw.githubusercontent.com/ArnabChatterjee20k/openassets/main/'),
-  });
-
-  const out = await handleMcp(body, { ...backend, logError: (e) => error(String(e?.stack ?? e)) });
+  const out = await handleMcp(body, { ...backend(req.headers['x-appwrite-key']), logError: (e) => error(String(e?.stack ?? e)) });
   if (out.status === 202) return res.text('', 202, CORS);
   return res.json(out.body, out.status, CORS);
 };

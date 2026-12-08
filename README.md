@@ -94,6 +94,17 @@ claude mcp add --transport http openassets https://openassets-mcp.sgp.appwrite.r
 - `search_assets({ query, kind?, since?, limit? })` returns the best matches with a score, kit palette, editable fields with defaults, variants and an editor link. When nothing is relevant, it returns the closest few marked `weak_match`.
 - `get_asset({ id })` returns the same details plus the asset's `index.tsx` source.
 
+### Gallery search
+
+The search box on the home page calls the same function at `GET /search?q=&kind=&limit=`. That route is public and returns ranked asset ids. It runs two queries in parallel and merges them by rank (reciprocal-rank fusion):
+
+- **Vector:** cosine similarity on the query embedding, for meaning ("cozy autumn banner for a coffee shop").
+- **Exact metadata:** `equal` on `slug`, `category` and `kind`, plus tags. VectorsDB `contains` on a nested array matches substrings (`rain` → `training`) and honours only its first value, so the query sends one `contains` per term and the function keeps only exact tag matches. Words that name a kind ("banner", "sticker") only add a kind bonus, because nearly every asset of that kind is tagged with them.
+
+If one side fails, the other side's results come back marked `degraded`. On the site (`src/site/useHybridSearch.ts`), the local keyword search shows instantly and stays on screen whenever the call fails. The hook debounces (350ms, 3+ characters), throttles (≥800ms between requests), cancels superseded requests, times out after 5s, caches recent answers, and stops calling for 60s after two failures or a `429`. `VITE_SEARCH_URL` points it elsewhere; setting it to an empty string turns it off.
+
+The Appwrite Firewall rate-limits the function per IP: `GET /search` uses a token bucket (120/min sustained, bursts of 60), MCP `POST` uses a token bucket (120/min, bursts of 60), and everything else uses a sliding window (60/min).
+
 `pnpm index` keeps the index in sync. It runs as its own `index` job in `daily.yml`, right after a kit is committed to `main`, and nothing depends on that job, so an Appwrite problem never blocks the deploy. After hand edits to `drops/`, run it yourself. It re-embeds only the assets that changed. It needs the `APPWRITE_API_KEY` secret. Locally, put the key in `.env.local` and run `set -a; . ./.env.local; set +a; pnpm index`. Function tests: `cd functions/asset-mcp && npm test`.
 
 ## Safety
