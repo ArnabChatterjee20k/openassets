@@ -147,7 +147,7 @@ function Intro({ title, items, frames }: { title: string; items: ReelSegment[]; 
   const words = title.split(' ');
   return (
     <AbsoluteFill style={{ ...exitStyle(frame, frames) }}>
-      <div style={{ position: 'absolute', top: 330, left: SAFE.left, right: W - SAFE.right }}>
+      <div style={{ position: 'absolute', top: 300, left: SAFE.left, right: W - SAFE.right }}>
         <div
           style={{
             fontFamily: BODY,
@@ -161,7 +161,7 @@ function Intro({ title, items, frames }: { title: string; items: ReelSegment[]; 
         >
           Today's feed · {items.length} reads
         </div>
-        <div style={{ fontFamily: HEAD, fontSize: 150, lineHeight: 0.98, color: C.ink, marginTop: 28, display: 'flex', flexWrap: 'wrap', columnGap: '0.24em' }}>
+        <div style={{ fontFamily: HEAD, fontSize: title.length > 18 ? 124 : 144, lineHeight: 0.98, color: C.ink, marginTop: 24, display: 'flex', flexWrap: 'wrap', columnGap: '0.24em' }}>
           {words.map((w, i) => {
             const t = springAt(frame, 6 + i * 5, fps, { damping: 14, stiffness: 140 });
             return (
@@ -173,35 +173,31 @@ function Intro({ title, items, frames }: { title: string; items: ReelSegment[]; 
         </div>
       </div>
 
-      {/* The day's sources as a fanned stack of cards. */}
-      <div style={{ position: 'absolute', left: 0, right: 0, top: 930, height: 420 }}>
+      {/* The day's reads as a numbered list. */}
+      <div style={{ position: 'absolute', left: SAFE.left, right: W - SAFE.right, top: 1000, display: 'flex', flexDirection: 'column', gap: 16 }}>
         {items.map((it, i) => {
-          const t = springAt(frame, 16 + i * 6, fps, { damping: 13, stiffness: 120 });
-          const spread = i - (items.length - 1) / 2;
+          const t = springAt(frame, 16 + i * 5, fps, { damping: 16, stiffness: 140 });
           return (
             <div
               key={it.id}
               style={{
-                position: 'absolute',
-                left: W / 2 - 300 + spread * 150,
-                top: 40 + Math.abs(spread) * 30,
-                width: 600,
-                height: 330,
-                borderRadius: 36,
-                background: i % 2 ? C.surface : '#fbf4e8',
-                border: `3px solid ${C.ink}`,
-                boxShadow: '0 18px 40px rgba(46,43,37,0.18)',
-                padding: 40,
-                rotate: `${spread * 7 * t}deg`,
-                translate: `0 ${(1 - t) * 500}px`,
-                opacity: clamp(t * 2),
                 display: 'flex',
-                flexDirection: 'column',
-                justifyContent: 'space-between',
+                alignItems: 'center',
+                gap: 22,
+                height: items.length > 3 ? 72 : 88,
+                padding: '0 28px',
+                borderRadius: 24,
+                background: '#fbf4e8',
+                border: `3px solid ${C.ink}`,
+                boxShadow: `6px 6px 0 ${C.ink}`,
+                translate: `${(1 - t) * -140}px 0`,
+                opacity: clamp(t * 2),
               }}
             >
-              <div style={{ fontFamily: HEAD, fontSize: 64, color: C.accent }}>{String(i + 1).padStart(2, '0')}</div>
-              <div style={{ fontFamily: BODY, fontWeight: 800, fontSize: 36, color: C.ink }}>{it.source ?? ''}</div>
+              <span style={{ fontFamily: HEAD, fontSize: 44, color: C.accent, width: 64 }}>{String(i + 1).padStart(2, '0')}</span>
+              <span style={{ fontFamily: BODY, fontWeight: 800, fontSize: 34, color: C.ink, whiteSpace: 'nowrap', overflow: 'hidden', textOverflow: 'ellipsis' }}>
+                {it.source ?? it.headline ?? ''}
+              </span>
             </div>
           );
         })}
@@ -332,7 +328,7 @@ function Outro({ frames }: { frames: number }) {
             scale: `${0.85 + 0.15 * b}`,
           }}
         >
-          Follow for tomorrow's →
+          + Follow
         </div>
         <div style={{ display: 'flex', justifyContent: 'center', marginTop: 120, opacity: prog(frame, 14, 14) }}>
           <Wordmark size={84} />
@@ -389,7 +385,7 @@ function Captions({ words }: { words: Word[] }) {
           display: 'flex',
           flexWrap: 'wrap',
           justifyContent: 'center',
-          gap: '6px 14px',
+          gap: '4px 2px',
           scale: `${0.9 + 0.1 * pop}`,
           opacity: clamp(pop * 2),
         }}
@@ -405,7 +401,7 @@ function Captions({ words }: { words: Word[] }) {
                 fontWeight: 800,
                 fontSize: 74,
                 lineHeight: 1.15,
-                padding: '2px 16px',
+                padding: '2px 12px',
                 borderRadius: 18,
                 color: active ? C.bg : C.ink,
                 background: active ? C.accent : 'transparent',

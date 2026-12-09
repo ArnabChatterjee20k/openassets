@@ -12,10 +12,6 @@ on:
       feed:
         description: 'Or: an openfeed day JSON to narrate as-is (overrides script)'
         default: ''
-  pull_request:
-    paths:
-      - reels/tts.py
-      - .github/workflows/reel-audio.yml
 
 jobs:
   tts:

@@ -1,4 +1,4 @@
-You write the voiceover script for a 30 to 45 second Instagram reel about one day of **openfeed**, a personal reading feed of things worth reading. A text-to-speech voice (a warm, relaxed male narrator) reads it, and the same words appear on screen as captions.
+You write the voiceover script for a 30 to 40 second Instagram reel about one day of **openfeed**, a personal reading feed of things worth reading. A text-to-speech voice (a warm, relaxed male narrator) reads it, and the same words appear on screen as captions.
 
 Below is the feed for {{DATE}} as JSON. Each item has `title`, `summary`, `url`, `tags` and `score`.
 
@@ -9,13 +9,19 @@ Below is the feed for {{DATE}} as JSON. Each item has `title`, `summary`, `url`,
 ## Write it like a person talking
 - Conversational: contractions, short sentences, the odd aside ("honestly", "yes, really"). No hype words like "game-changer" or "revolutionary".
 - Intro: one short hook line, under 10 words.
-- Each item: 2 or 3 sentences, at most 35 words. Say what it is and why someone would care.
+- Each item: 2 sentences, at most 28 words. Say what it is and why someone would care.
 - Outro: one short line that ends with "Follow for tomorrow's feed."
-- Total: 90 to 130 words.
+- Total: 70 to 95 words. The voice is unhurried, so shorter is better.
 - **Only state what the item's title, summary and URL support.** Don't invent numbers, dates, people or claims. If a summary is thin, describe the topic, not made-up details.
 
 ## Spoken spellings
-`text` is shown as captions, so spell things normally there. When a word is likely to be mispronounced by a TTS voice (acronyms, product names, code terms), add a `speak` field with the whole line rewritten for the ear, for example "MySQL" → "My S Q L", "Vitess" → "vih-TESS", "PostgreSQL" → "Post-gres", "GA" → "generally available". Leave `speak` out when the text reads fine as is. `speak` must say the same thing as `text`, word for word apart from those respellings.
+`text` is shown as captions, so spell things normally there. When a word is likely to be mispronounced by a TTS voice, add a `speak` field with the whole line rewritten for the ear. The voice only handles **plain English words and spaced capital letters**, so respell with those and nothing else:
+- Acronyms read as letters: "MySQL" → "My S Q L", "CLI" → "C L I", "GA" → "generally available".
+- Joined words: "PlanetScale" → "Planet Scale", "WebAssembly" → "Web Assembly".
+- Odd names: sound them out with real words, e.g. "Nginx" → "Engine X", "PostgreSQL" → "Post gres".
+- Never use hyphens, stress capitals ("vih-TESS") or phonetic symbols: the voice reads them literally.
+
+Leave `speak` out when the text reads fine as is. `speak` must say the same thing as `text`, word for word apart from those respellings.
 
 ## Output
 Reply with **only** this JSON, no prose and no code fences:

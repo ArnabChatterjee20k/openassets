@@ -101,8 +101,10 @@ for seg in segments:
     words = align_caption_words(seg["text"].replace("\n", " "), heard_words)
     align_total += time.perf_counter() - t
     heard = norm(" ".join(w["text"] for w in heard_words))
-    want = norm(text)
-    match = sum(b.size for b in difflib.SequenceMatcher(None, want, heard).get_matching_blocks()) / max(len(want), 1)
+    # Whisper writes normal spellings ("HTML"), so score against both the spoken and the caption text.
+    def overlap(want: list[str]) -> float:
+        return sum(b.size for b in difflib.SequenceMatcher(None, want, heard).get_matching_blocks()) / max(len(want), 1)
+    match = max(overlap(norm(text)), overlap(norm(seg["text"])))
 
     dur = len(audio) / sr
     result.append({"id": seg["id"], "text": seg["text"], "file": file, "duration": round(dur, 3), "words": words, "heard": heard_words,
