@@ -33,7 +33,7 @@ Writes to --out:
   perf.json       load / synthesis times and real-time factor
 and appends a perf table to $GITHUB_STEP_SUMMARY when running in GitHub Actions.
 """
-import argparse, json, os, pathlib, platform, re, time, warnings
+import argparse, os, pathlib, platform, time, warnings
 
 T0 = time.perf_counter()
 warnings.filterwarnings("ignore")
@@ -42,43 +42,20 @@ import soundfile as sf
 import torch
 from kokoro import KPipeline
 
+from narration import add_source_args, load_segments, write_report
+
 T_IMPORT = time.perf_counter() - T0
 SR = 24000
 GAP = 0.35  # seconds of silence between segments in voiceover.wav
 
 
-def clean_title(title: str) -> tuple[str, str]:
-    """'Deadlocks and downtime — PlanetScale' -> ('Deadlocks and downtime', 'PlanetScale')."""
-    parts = re.split(r"\s+[—|–-]\s+", title.strip(), maxsplit=1)
-    return (parts[0], parts[1]) if len(parts) == 2 else (title.strip(), "")
-
-
-def feed_segments(feed: dict, n: int) -> list[dict]:
-    items = sorted(feed["items"], key=lambda i: -i.get("score", 0))[:n]
-    ordinals = ["One", "Two", "Three", "Four", "Five", "Six", "Seven", "Eight", "Nine", "Ten"]
-    segs = [{"id": "intro", "text": f"Here are {len(items)} reads worth your time today, from openfeed."}]
-    for k, item in enumerate(items):
-        title, source = clean_title(item["title"])
-        lead = f"{ordinals[k]}. {title}" + (f", from {source}." if source and source != title else ".")
-        segs.append({"id": f"item-{k + 1}", "text": f"{lead}\n{item['summary'].strip()}"})
-    segs.append({"id": "outro", "text": "That's the feed for today. Read them all on openfeed."})
-    return segs
-
-
 ap = argparse.ArgumentParser()
-src = ap.add_mutually_exclusive_group(required=True)
-src.add_argument("--feed", help="openfeed day JSON")
-src.add_argument("--script", help="narration JSON with segments")
-ap.add_argument("--out", required=True)
-ap.add_argument("--items", type=int, default=5)
+add_source_args(ap)
 ap.add_argument("--voice", default="af_heart")
 ap.add_argument("--speed", type=float, default=1.05)
 args = ap.parse_args()
 
-if args.feed:
-    segments = feed_segments(json.loads(pathlib.Path(args.feed).read_text()), args.items)
-else:
-    segments = json.loads(pathlib.Path(args.script).read_text())["segments"]
+segments = load_segments(args)
 
 out = pathlib.Path(args.out)
 out.mkdir(parents=True, exist_ok=True)
@@ -118,11 +95,9 @@ for seg in segments:
     print(f"  {seg['id']:>8}: {dur:5.1f}s audio in {elapsed:5.2f}s, {len(words)} timed words")
 
 sf.write(out / "voiceover.wav", np.concatenate(joined), SR)
-(out / "timings.json").write_text(json.dumps({"sampleRate": SR, "segments": result}, indent=2))
-
 audio_total = sum(s["duration"] for s in result)
-words_total = sum(len(s["words"]) for s in result)
 perf = {
+    "engine": "kokoro",
     "machine": f"{platform.system()} {platform.machine()}, {os.cpu_count()} CPUs, torch {torch.__version__} ({torch.get_num_threads()} threads)",
     "voice": args.voice,
     "segments": len(result),
@@ -131,27 +106,7 @@ perf = {
     "synthSeconds": round(synth_total, 2),
     "audioSeconds": round(audio_total, 2),
     "realTimeFactor": round(synth_total / audio_total, 3) if audio_total else None,
-    "timedWords": words_total,
+    "timedWords": sum(len(s["words"]) for s in result),
     "totalSeconds": round(time.perf_counter() - T0, 2),
 }
-(out / "perf.json").write_text(json.dumps(perf, indent=2))
-print(json.dumps(perf, indent=2))
-
-if summary := os.environ.get("GITHUB_STEP_SUMMARY"):
-    rows = "\n".join(f"| `{s['id']}` | {s['duration']:.1f}s | {s['synthSeconds']:.2f}s | {len(s['words'])} |" for s in result)
-    with open(summary, "a") as f:
-        f.write(f"""## Kokoro TTS on {perf['machine']}
-
-| | |
-|---|---|
-| Python imports | {perf['importSeconds']}s |
-| Model + voice load | {perf['modelLoadSeconds']}s |
-| Synthesis | {perf['synthSeconds']}s for {perf['audioSeconds']}s of audio |
-| **Real-time factor** | **{perf['realTimeFactor']}** (lower is faster; &lt;1 = faster than real time) |
-| Timed words (for captions) | {perf['timedWords']} |
-| Script total | {perf['totalSeconds']}s |
-
-| Segment | Audio | Synth | Words |
-|---|---|---|---|
-{rows}
-""")
+write_report(out, f"Kokoro-82M · {args.voice}", SR, result, perf)
