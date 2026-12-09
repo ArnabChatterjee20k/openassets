@@ -14,7 +14,7 @@ on:
         default: ''
   pull_request:
     paths:
-      - reels/**
+      - reels/tts.py
       - .github/workflows/reel-audio.yml
 
 jobs:

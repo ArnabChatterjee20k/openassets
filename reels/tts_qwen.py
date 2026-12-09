@@ -41,7 +41,7 @@ import torch
 from faster_whisper import WhisperModel
 from qwen_tts import Qwen3TTSModel
 
-from narration import add_source_args, load_segments, write_report
+from narration import add_source_args, align_caption_words, load_segments, write_report
 
 T_IMPORT = time.perf_counter() - T0
 GAP = 0.35
@@ -80,7 +80,8 @@ def norm(s: str) -> list[str]:
 
 result, joined, synth_total, align_total, sr = [], [], 0.0, 0.0, 24000
 for seg in segments:
-    text = seg["text"].replace("\n", " ")
+    # `speak` is what the voice reads (spoken spellings like "My S Q L"); `text` is what captions show.
+    text = (seg.get("speak") or seg["text"]).replace("\n", " ")
     t = time.perf_counter()
     wavs, sr = synth(text)
     audio = np.asarray(wavs[0], dtype=np.float32)
@@ -96,14 +97,15 @@ for seg in segments:
     # version qwen-tts pulls in.
     pcm16k = librosa.resample(audio, orig_sr=sr, target_sr=16000)
     parts, _ = whisper.transcribe(pcm16k, language="en", word_timestamps=True, beam_size=1)
-    words = [{"text": w.word.strip(), "start": round(w.start, 3), "end": round(w.end, 3)} for p in parts for w in p.words]
+    heard_words = [{"text": w.word.strip(), "start": round(w.start, 3), "end": round(w.end, 3)} for p in parts for w in p.words]
+    words = align_caption_words(seg["text"].replace("\n", " "), heard_words)
     align_total += time.perf_counter() - t
-    heard = norm(" ".join(w["text"] for w in words))
+    heard = norm(" ".join(w["text"] for w in heard_words))
     want = norm(text)
     match = sum(b.size for b in difflib.SequenceMatcher(None, want, heard).get_matching_blocks()) / max(len(want), 1)
 
     dur = len(audio) / sr
-    result.append({"id": seg["id"], "text": seg["text"], "file": file, "duration": round(dur, 3), "words": words,
+    result.append({"id": seg["id"], "text": seg["text"], "file": file, "duration": round(dur, 3), "words": words, "heard": heard_words,
                    "synthSeconds": round(elapsed, 3), "match": round(match, 3)})
     print(f"  {seg['id']:>8}: {dur:5.1f}s audio in {elapsed:6.2f}s, {len(words)} timed words, {match:.0%} as written")
 

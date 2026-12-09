@@ -3,7 +3,7 @@
 Pure standard library, so every uv script here can import it (Python puts the script's own
 directory on sys.path).
 """
-import json, os, pathlib, re
+import difflib, json, os, pathlib, re
 
 ORDINALS = ["One", "Two", "Three", "Four", "Five", "Six", "Seven", "Eight", "Nine", "Ten"]
 
@@ -72,3 +72,47 @@ _{perf['machine']}_
 |---|---|---|---|{'---|' if has_match else ''}
 {rows}
 """)
+
+
+def _norm_word(w: str) -> str:
+    return re.sub(r"[^a-z0-9]", "", w.lower())
+
+
+def align_caption_words(display: str, heard: list[dict]) -> list[dict]:
+    """Time the words of the caption text (`display`) using the words Whisper heard.
+
+    The voice may read a different spelling than the captions show ("My S Q L" for "MySQL"),
+    and Whisper may mishear a word, so this matches the two word lists and spreads the timings of
+    any mismatched stretch across the caption words it covers. Words with no match at all are
+    interpolated between their neighbours. Returns [{ text, start, end }] for every caption word.
+    """
+    disp = display.split()
+    if not disp:
+        return []
+    times: list[tuple[float, float] | None] = [None] * len(disp)
+    sm = difflib.SequenceMatcher(None, [_norm_word(w) for w in disp], [_norm_word(w["text"]) for w in heard], autojunk=False)
+    for tag, i1, i2, j1, j2 in sm.get_opcodes():
+        if tag == "equal":
+            for k in range(i2 - i1):
+                times[i1 + k] = (heard[j1 + k]["start"], heard[j1 + k]["end"])
+        elif tag == "replace":
+            s, e, n = heard[j1]["start"], heard[j2 - 1]["end"], i2 - i1
+            for k in range(n):
+                times[i1 + k] = (s + (e - s) * k / n, s + (e - s) * (k + 1) / n)
+
+    i = 0
+    while i < len(disp):
+        if times[i] is not None:
+            i += 1
+            continue
+        j = i
+        while j < len(disp) and times[j] is None:
+            j += 1
+        lo = times[i - 1][1] if i > 0 else (times[j][0] - 0.3 * (j - i) if j < len(disp) else 0.0)
+        hi = times[j][0] if j < len(disp) else lo + 0.3 * (j - i)
+        lo = max(0.0, lo)
+        step = max(hi - lo, 0.0) / (j - i)
+        for k in range(i, j):
+            times[k] = (lo + step * (k - i), lo + step * (k - i + 1))
+        i = j
+    return [{"text": w, "start": round(t[0], 3), "end": round(t[1], 3)} for w, t in zip(disp, times)]
