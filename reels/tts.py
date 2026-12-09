@@ -42,6 +42,7 @@ import soundfile as sf
 import torch
 from kokoro import KPipeline
 
+torch.set_num_threads(os.cpu_count() or 1)  # torch defaults to physical cores; runners report 2 of 4
 T_IMPORT = time.perf_counter() - T0
 SR = 24000
 GAP = 0.35  # seconds of silence between segments in voiceover.wav
