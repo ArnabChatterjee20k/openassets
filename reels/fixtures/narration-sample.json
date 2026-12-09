@@ -1,0 +1,54 @@
+{
+  "note": "Hand-written conversational narration for comparing TTS voices on reels/fixtures/2026-07-26.json. Later a claude -p step writes these per day.",
+  "date": "2026-07-26",
+  "title": "Three reads, one coffee",
+  "segments": [
+    {
+      "id": "intro",
+      "kind": "intro",
+      "text": "Okay, three things worth reading today. Let's go."
+    },
+    {
+      "id": "item-1",
+      "kind": "item",
+      "headline": "Why deadlocks take your app down",
+      "source": "PlanetScale",
+      "url": "https://planetscale.com/blog/deadlocks-and-downtime",
+      "tags": [
+        "databases",
+        "transactions"
+      ],
+      "text": "First up, deadlocks. You know when two database transactions each wait on the other, forever? PlanetScale breaks down why that happens, and how to stop it from taking your app down."
+    },
+    {
+      "id": "item-2",
+      "kind": "item",
+      "headline": "Build a web browser to learn one",
+      "source": "Web Browser Engineering",
+      "url": "https://browser.engineering/preface.html",
+      "tags": [
+        "browsers",
+        "python"
+      ],
+      "text": "Next, a free book that teaches you how a web browser actually works, by building one. In Python. It's called Web Browser Engineering, and honestly, it's a gem."
+    },
+    {
+      "id": "item-3",
+      "kind": "item",
+      "headline": "Vitess: MySQL at huge scale",
+      "source": "PlanetScale",
+      "url": "https://planetscale.com/vitess",
+      "tags": [
+        "mysql",
+        "scaling"
+      ],
+      "speak": "And finally, vih-TESS. It's the open source system that scales My S Q L to huge clusters. YouTube built it to keep up with its own growth.",
+      "text": "And finally, Vitess. It's the open source system that scales MySQL to huge clusters. YouTube built it to keep up with its own growth."
+    },
+    {
+      "id": "outro",
+      "kind": "outro",
+      "text": "That's it for today. Follow for tomorrow's feed."
+    }
+  ]
+}
