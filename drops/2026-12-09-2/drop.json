@@ -1,0 +1,18 @@
+{
+  "date": "2026-12-09-2",
+  "theme": "Eyeline Notch Teleprompter Kit",
+  "description": "Launch kit for Eyeline, a macOS teleprompter that scrolls your script in the MacBook notch right under the camera: app icons, doodles, a 3D hero, feature cards, banner, lower third, launch video and an animated desk scene.",
+  "palette": [
+    "#F5F5F0",
+    "#E6E6E1",
+    "#0A0A0A",
+    "#E3000F",
+    "#8C8C88",
+    "#E3000F"
+  ],
+  "direction": {
+    "palette": "Swiss",
+    "fonts": "Friendly app"
+  },
+  "idea": "A teleprompter in your MacBook's notch, right by the camera"
+}
