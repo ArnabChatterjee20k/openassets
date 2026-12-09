@@ -34,6 +34,7 @@ import argparse, difflib, os, pathlib, platform, re, time, warnings
 
 T0 = time.perf_counter()
 warnings.filterwarnings("ignore")
+import librosa
 import numpy as np
 import soundfile as sf
 import torch
@@ -91,7 +92,10 @@ for seg in segments:
     joined += [audio, np.zeros(int(GAP * sr), dtype=np.float32)]
 
     t = time.perf_counter()
-    parts, _ = whisper.transcribe(str(out / file), language="en", word_timestamps=True, beam_size=1)
+    # Hand Whisper the samples (16 kHz) rather than the file: its PyAV decoder clashes with the av
+    # version qwen-tts pulls in.
+    pcm16k = librosa.resample(audio, orig_sr=sr, target_sr=16000)
+    parts, _ = whisper.transcribe(pcm16k, language="en", word_timestamps=True, beam_size=1)
     words = [{"text": w.word.strip(), "start": round(w.start, 3), "end": round(w.end, 3)} for p in parts for w in p.words]
     align_total += time.perf_counter() - t
     heard = norm(" ".join(w["text"] for w in words))
