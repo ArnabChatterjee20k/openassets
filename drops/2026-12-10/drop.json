@@ -1,0 +1,18 @@
+{
+  "date": "2026-12-10",
+  "theme": "Chasen Ticket-to-PR Kit",
+  "description": "Launch kit for Chasen, which turns support tickets into draft pull requests and customer updates: UI icons, a doodle pack, a 3D ticket hero, feature cards, a launch banner, an explainer video, a support-team greeting and an animated ticket-mill scene.",
+  "palette": [
+    "#EEF1E6",
+    "#DCE3CC",
+    "#1E2A1A",
+    "#6A8D3A",
+    "#C9A227",
+    "#E85D3F"
+  ],
+  "direction": {
+    "palette": "Matcha",
+    "fonts": "Streetwear"
+  },
+  "idea": "Turn support tickets into draft PRs and customer updates"
+}
