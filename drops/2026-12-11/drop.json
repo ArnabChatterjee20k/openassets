@@ -1,0 +1,18 @@
+{
+  "date": "2026-12-11",
+  "theme": "Reelway Chat-to-Video Kit",
+  "description": "Launch kit for Reelway, a chat plugin that turns a typed prompt into a finished, chat-editable video: in-chat icons, doodles, a 3D hero, feature cards, banner, announcement and countdown films and a transit-line hero scene.",
+  "palette": [
+    "#FFF8E1",
+    "#FFE9A8",
+    "#1C2B1A",
+    "#FF7A00",
+    "#2BB24C",
+    "#FF3D7F"
+  ],
+  "direction": {
+    "palette": "Citrus Pop",
+    "fonts": "Civic signage"
+  },
+  "idea": "Generate and edit videos in ChatGPT; ChatGPT video generator"
+}
