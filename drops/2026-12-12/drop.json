@@ -1,0 +1,18 @@
+{
+  "date": "2026-12-12",
+  "theme": "Housecall Clean-Together Kit",
+  "description": "Launch kit for Housecall, a voice-call app for doing chores with friends on a shared sprint timer: in-app icons, doodles, a 3D rotary-phone hero, feature cards, a Sunday Reset banner, promo and member-quote films and a party-line hero scene.",
+  "palette": [
+    "#F4E9D8",
+    "#E6D3B3",
+    "#2E2A24",
+    "#D96C3D",
+    "#2C7873",
+    "#E9B44C"
+  ],
+  "direction": {
+    "palette": "Mid-century",
+    "fonts": "Bookish"
+  },
+  "idea": "Call a friend while you clean"
+}
