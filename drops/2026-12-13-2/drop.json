@@ -1,0 +1,18 @@
+{
+  "date": "2026-12-13-2",
+  "theme": "Backspin Music Replay Kit",
+  "description": "Year-in-music kit for Backspin, a listening-history app that replays your 2026 and every year before it: stat icons, doodles, a 3D turntable hero, feature cards, launch banner, milestone story and recap-show intro.",
+  "palette": [
+    "#F1E4D3",
+    "#E5CDB2",
+    "#3B1F14",
+    "#C8553D",
+    "#4F6D58",
+    "#F2A541"
+  ],
+  "direction": {
+    "palette": "Terracotta",
+    "fonts": "Magazine"
+  },
+  "idea": "Your 2026 in music, and every year before it"
+}
