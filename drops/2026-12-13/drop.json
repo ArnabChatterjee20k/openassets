@@ -1,0 +1,18 @@
+{
+  "date": "2026-12-13",
+  "theme": "Farside Remote Desktop Kit",
+  "description": "Launch kit for Farside, which streams your Mac or PC to an iPhone or iPad in the browser with nothing to install: session icons, a doodle pack, a 3D hero, feature cards, a launch banner, a live-demo invite, a beta thank-you film and an animated landing hero.",
+  "palette": [
+    "#2A0A10",
+    "#3F1019",
+    "#FFE8E0",
+    "#E3173E",
+    "#F5C6AA",
+    "#F7B32B"
+  ],
+  "direction": {
+    "palette": "Cherry Cola",
+    "fonts": "Terminal"
+  },
+  "idea": "Your Mac and PC on iPhone and iPad, nothing to install"
+}
