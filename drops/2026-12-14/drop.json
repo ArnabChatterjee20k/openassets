@@ -1,0 +1,18 @@
+{
+  "date": "2026-12-14",
+  "theme": "Pinch Everyday Banking Kit",
+  "description": "Launch kit for Pinch, a playful mobile bank: app icons, a doodle pack, a 3D hero card, product cards, a trust banner, a speaker lower third, a vertical card-launch film and a living isometric hero.",
+  "palette": [
+    "#FFF6E9",
+    "#FFE3D3",
+    "#1A1A2E",
+    "#FF6F91",
+    "#00B3A4",
+    "#FFC93C"
+  ],
+  "direction": {
+    "palette": "Memphis",
+    "fonts": "Brutalist"
+  },
+  "idea": "Fintech App"
+}
