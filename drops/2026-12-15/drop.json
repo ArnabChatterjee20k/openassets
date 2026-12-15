@@ -1,0 +1,18 @@
+{
+  "date": "2026-12-15",
+  "theme": "Burnish 2.0 CLI Release Kit",
+  "description": "Release kit for Burnish 2.0, a one-command release CLI and API: docs icons, a doodle pack, a chrome terminal-cube hero, product cards, a docs hero banner, a release video, a holiday greeting and an isometric polish-line hero.",
+  "palette": [
+    "#DADDE3",
+    "#C3C8D1",
+    "#101219",
+    "#3D5AFE",
+    "#B8C0CC",
+    "#FF3DB4"
+  ],
+  "direction": {
+    "palette": "Chrome Y2K",
+    "fonts": "Y2K tech"
+  },
+  "idea": "Developer Tool Release"
+}
