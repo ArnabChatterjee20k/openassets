@@ -1,0 +1,18 @@
+{
+  "date": "2026-12-16",
+  "theme": "Inkfish One-Agent Studio Kit",
+  "description": "Launch kit for Inkfish, an AI agent that is a whole animation studio: department icons, a doodle pack, a 3D octopus mascot, feature cards, a cover-style banner, an announcement film, a premiere countdown and an animated process-machine hero.",
+  "palette": [
+    "#021B26",
+    "#06303F",
+    "#E6FFFA",
+    "#2EF2C4",
+    "#1B7FA6",
+    "#FF7A59"
+  ],
+  "direction": {
+    "palette": "Deep Sea",
+    "fonts": "Magazine"
+  },
+  "idea": "An entire animation studio, packed into one AI agent"
+}
