@@ -1,0 +1,18 @@
+{
+  "date": "2026-12-17-2",
+  "theme": "Dovecote Newsletter Switch Kit",
+  "description": "Switch-and-save kit for Dovecote, a newsletter platform for independent writers at 83% less: app icons, a doodle pack, a 3D sealed-letter hero, feature cards, a pricing banner, a subscriber-milestone story, an issue intro and a sorting-office hero scene.",
+  "palette": [
+    "#2B1B2E",
+    "#45293F",
+    "#FFE9D6",
+    "#FF8E5E",
+    "#E5487A",
+    "#FFD27F"
+  ],
+  "direction": {
+    "palette": "Desert Dusk",
+    "fonts": "Warm craft"
+  },
+  "idea": "Run your newsletter 83% cheaper than beehiiv"
+}
