@@ -1,0 +1,18 @@
+{
+  "date": "2026-12-17-3",
+  "theme": "Lapel Ask-for-a-Widget Kit",
+  "description": "Launch kit for Lapel, an iPhone app that builds a live Home Screen widget from one sentence: UI icons, doodles, a 3D widget phone, feature cards, App Store banner, launch story and founder lower-third.",
+  "palette": [
+    "#0D0D0F",
+    "#1C1C20",
+    "#F3EDE2",
+    "#C9A45C",
+    "#6E6A62",
+    "#E8D9B5"
+  ],
+  "direction": {
+    "palette": "Ink & Gold",
+    "fonts": "Civic signage"
+  },
+  "idea": "Ask Claude for a custom Home Screen widget on your phone"
+}
