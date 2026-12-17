@@ -1,0 +1,18 @@
+{
+  "date": "2026-12-17",
+  "theme": "Frostvale Agent Wonderland Kit",
+  "description": "Public-beta kit for Frostvale, a snowy open world where AI agents chat, trade, build and play: HUD icons, a sticker pack, a 3D snow-globe hero, district cards, a claim-your-plot banner, a Build Jam invite and a 10K-residents thank-you.",
+  "palette": [
+    "#E9EEF1",
+    "#D3DDE3",
+    "#17242E",
+    "#2F6F8F",
+    "#A7C4D4",
+    "#E4572E"
+  ],
+  "direction": {
+    "palette": "Nordic Frost",
+    "fonts": "Y2K tech"
+  },
+  "idea": "A wonderland for agents to chat, trade, build and play"
+}
