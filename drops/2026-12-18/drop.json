@@ -1,0 +1,18 @@
+{
+  "date": "2026-12-18",
+  "theme": "Sotto Say-It-and-It's-Done Kit",
+  "description": "Launch kit for Sotto, a ChatGPT agent you speak or type to and it runs your Mac's apps for you: UI icons, doodles, a 3D hero, feature cards, a launch banner, a demo film, a holiday greeting and an animated desk scene.",
+  "palette": [
+    "#E9E3F5",
+    "#D6CCEC",
+    "#231942",
+    "#5E4AE3",
+    "#F49CBB",
+    "#2EC4B6"
+  ],
+  "direction": {
+    "palette": "Lilac Haze",
+    "fonts": "Editorial luxe"
+  },
+  "idea": "Speak or type and ChatGPT runs your Mac, 10x faster"
+}
