@@ -1,0 +1,18 @@
+{
+  "date": "2026-12-18-2",
+  "theme": "Sigil Sign, Notarise & Apostille Kit",
+  "description": "Kit for Sigil, an online notary that verifies ID, e-signs, seals and apostilles documents over a 15-minute video call: in-app icons, doodles, a 3D seal press, product cards, a launch banner, an announcement film and a session countdown.",
+  "palette": [
+    "#0D1B1E",
+    "#16302F",
+    "#EAF4EF",
+    "#D4FF3A",
+    "#3FA7A0",
+    "#FF5A36"
+  ],
+  "direction": {
+    "palette": "Storm Teal",
+    "fonts": "Mecha HUD"
+  },
+  "idea": "Sign, notarise and apostille documents online"
+}
