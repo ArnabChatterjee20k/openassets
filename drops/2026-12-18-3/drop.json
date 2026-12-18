@@ -1,0 +1,18 @@
+{
+  "date": "2026-12-18-3",
+  "theme": "Waymark Every-App-Its-Own-Route Kit",
+  "description": "Launch kit for Waymark, a macOS menu-bar app that gives each Mac app its own proxy with no domain lists and no TUN: in-app icons, doodles, a neon signpost hero, feature cards, banner, promo and customer-quote videos.",
+  "palette": [
+    "#0E1A14",
+    "#18291F",
+    "#EAF2DC",
+    "#B5E550",
+    "#4E8A5B",
+    "#FF9F43"
+  ],
+  "direction": {
+    "palette": "Forest Moss",
+    "fonts": "Disco night"
+  },
+  "idea": "Give every Mac app its own proxy with no domain list, no TUN"
+}
