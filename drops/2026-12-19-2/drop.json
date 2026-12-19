@@ -1,0 +1,18 @@
+{
+  "date": "2026-12-19-2",
+  "theme": "Hunch Ad-Score Kit",
+  "description": "Launch kit for Hunch, an AI ad studio that drafts creatives and scores them before you spend a dollar: dashboard icons, crayon doodles, a 3D score dial, feature cards, banner, isometric hero scene, intro and milestone videos.",
+  "palette": [
+    "#FFEDE1",
+    "#FFD3C2",
+    "#3D0E2A",
+    "#FF4F6D",
+    "#7B2CBF",
+    "#FFB627"
+  ],
+  "direction": {
+    "palette": "Sunset Sorbet",
+    "fonts": "Friendly app"
+  },
+  "idea": "Create and score ads before you spend a dollar"
+}
