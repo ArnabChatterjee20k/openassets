@@ -1,0 +1,18 @@
+{
+  "date": "2026-12-19-3",
+  "theme": "Kiln Session Archive Kit",
+  "description": "Launch kit for Kiln, a CLI that fires your Claude Code sessions into a permanent, searchable archive before the 30-day cleanup: app icons, crayon doodles, a 3D kiln hero, feature cards, a Day-31 banner, an isometric kiln-works scene, a vertical launch film and a demo lower-third.",
+  "palette": [
+    "#1A0A06",
+    "#2E120B",
+    "#FFEDE0",
+    "#FF4D00",
+    "#FFB000",
+    "#FF2E63"
+  ],
+  "direction": {
+    "palette": "Lava",
+    "fonts": "Streetwear"
+  },
+  "idea": "Keep your Claude Code sessions beyond 30 days"
+}
