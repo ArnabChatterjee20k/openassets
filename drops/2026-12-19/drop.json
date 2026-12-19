@@ -1,0 +1,18 @@
+{
+  "date": "2026-12-19",
+  "theme": "Punt No-Container Deploy Kit",
+  "description": "Launch kit for Punt, a deploy platform that ships C, C++, Rust and JS apps as plain binaries to bare metal without Docker or Kubernetes: dashboard icons, riso doodles, a CRT hero, feature cards, banner, scene, event and thank-you videos.",
+  "palette": [
+    "#F4EFE6",
+    "#EAE2D3",
+    "#1F2A6B",
+    "#FF48B0",
+    "#0078BF",
+    "#FFE800"
+  ],
+  "direction": {
+    "palette": "Risograph",
+    "fonts": "Terminal"
+  },
+  "idea": "Deploy C, C++, JS and Rust apps without Docker or Kubernetes"
+}
