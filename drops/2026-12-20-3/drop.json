@@ -1,0 +1,18 @@
+{
+  "date": "2026-12-20-3",
+  "theme": "Torque Native Editor Kit",
+  "description": "Launch kit for Torque, the VS Code workflow rebuilt as a native Rust/GPU editor: editor icons, doodles, a 3D cog hero, feature cards, a launch banner, a promo film and a developer-quote template.",
+  "palette": [
+    "#0B0B0B",
+    "#1A1A1A",
+    "#F0FFE0",
+    "#C6FF00",
+    "#FF00E5",
+    "#00F0FF"
+  ],
+  "direction": {
+    "palette": "Acid",
+    "fonts": "Poster shout"
+  },
+  "idea": "VS Code rebuilt as a native app in Rust on GPUI"
+}
