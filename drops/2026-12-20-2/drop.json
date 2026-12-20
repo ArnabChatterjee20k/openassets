@@ -1,0 +1,18 @@
+{
+  "date": "2026-12-20-2",
+  "theme": "Mynah Talk-to-Your-Mac Kit",
+  "description": "Launch kit for Mynah, a live menu-bar avatar that runs your Mac by voice: app icons, doodles, a talking 3D hero, feature cards, a launch banner, an announcement film and a Product Hunt countdown.",
+  "palette": [
+    "#F5F5F0",
+    "#E6E6E1",
+    "#0A0A0A",
+    "#E3000F",
+    "#8C8C88",
+    "#E3000F"
+  ],
+  "direction": {
+    "palette": "Swiss",
+    "fonts": "Arcade"
+  },
+  "idea": "Siri reimagined – a live avatar that runs your Mac by voice"
+}
