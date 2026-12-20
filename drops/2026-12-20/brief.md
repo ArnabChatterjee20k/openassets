@@ -1,0 +1,23 @@
+# Tola Business Money Kit — brief
+
+**Use case.** Tola is a fictional financial operating system for African SMEs: distributors, pharmacies, fabric traders and restaurants in Lagos, Nairobi and Accra. One account to send invoices, collect by card, transfer or mobile money, pay 100 suppliers in one batch, run payroll and hold NGN / KES / GHS / USD. The team needs app icons, a doodle pack, a hero object, product cards, a social banner, a tech release video, a holiday greeting for customers and a landing-page hero illustration.
+
+**Idea.** Business money after dark, at the market corner. The shop shutters are down, but the hand-painted signs and neon kiosk lights are on, and Tola keeps settling payments. It's sweet and bright rather than gritty: pastel candy neon on blush walls, chunky signage letters, and CRT price tickers like a bureau-de-change board.
+
+**Reference.** West African hand-painted shopfront signage (Accra barber boards, Lagos kiosk lettering) translated into 1980s neon tube signs. Shop names are set in vertical Bungee type, with bureau-de-change LED rate boards for data.
+
+**Palette "Candy"** (light). `#FDF3F8` blush paper (bg) · `#F7DDEB` rose wall (surface, panels) · `#3A1F4A` plum ink (type, outlines, small text) · `#FF7EB6` bubblegum neon (accent: the hero shape, display words, glow tubes) · `#8A7BFF` lilac (accent2: "money in", secondary tube) · `#4FD1C5` mint (pop: one paid tick, one coin, one spark). Night variants take Desert Dusk / Midnight; day variants take Citrus Pop and Mid-century.
+
+**Type "Neon street".** Bungee for hero words and sign lettering (caps, tracked 0, tight 0.95 leading). Outfit for product copy. VT323 for amounts, rates, eyebrows and chips: `₦4,820,000.00`, `KES 1 = ₦11.62`.
+
+**Shared motif.** *The neon tube + the rate board.* Every asset has one double-line neon outline (an inner bright tube with a soft glow) and one VT323 ticker or amount. Mint is reserved for the single "PAID ✓" moment.
+
+**Assets.**
+- **Icons** (dashboard sidebar + actions): Invoice, Supplier Payouts (truck), Collect Payments (hand coins), Business Account (bank), Payroll (users), Mobile Money (phone), FX Swap (arrows), Reconcile (list checks). Solid black by default; regular / bold / thin / duotone / neon tile / sticker-brutal variants.
+- **Stickers:** Pointing Arrow, Scribble Circle, Spark Burst (marks), plus Paid Receipt, Coin Stack and Mobile Money Phone (objects). No mascot.
+- **3D icon "Tola Terminal":** a chunky card terminal with a glowing bubblegum screen, a soft keypad and a receipt curling out of the top. Idle: the receipt prints out and retracts, the screen blinks "paid", and contactless arcs pulse. Hover: the arcs glow brighter. Click: a coin pops up and the screen flashes. Clay / glossy / metal / glass materials.
+- **3D cards:** "Smart Invoices" (a white receipt with a glowing total bar), "Supplier Payouts" (a white coin stack with a glowing top rim), "Multi-currency Accounts" (a white globe with a glowing equator ring).
+- **Banner "Bulk Payouts Banner":** "Pay 120 suppliers in one click." Beside it, a neon-tube phone shows a batch total, and payout chips (₦, KES, GHS) fan out to supplier names. A rate board strip runs along the bottom. Stacks on square; on the LinkedIn strip it drops the body copy.
+- **Video "API Release"** (tech, 16:9, 8 s): bar 1: terminal lines type out in VT323 (`POST /v2/payouts/batch`) on beats; bar 2 downbeat: the response `200 OK` hits, 120 payout rows cascade, and the counter runs up to ₦48.2M; bar 3: the title "Payouts API v2" sweeps in, in Bungee, with a neon underline tube, and three spec chips pop on beats; bar 4: CTA `docs.tola.africa/payouts`, glint, exit. Optional image: a screenshot in a window frame.
+- **Video "Season's Greetings"** (greeting, 9:16, 8 s): a dark rose shopfront wall. Beat 1: the neon "SEASON'S GREETINGS" sign flickers on tube by tube. Beat 3: the customer's business name sweeps in, in Bungee, with a hit flash. Then the message words and the sign-off "— Team Tola". Candy confetti and a mint "✓ 2026 settled" tag. Optional image is the customer's logo or a photo in a neon frame.
+- **Scene "Market Corner"** (archetype **place / diorama**, because Tola's customers are physical shops, and the product lives inside their shopfronts): an isometric street corner at dusk with a pharmacy, a fabric store and a supplier depot, each with a neon sign and a Tola POS. Loops: signs flicker, coins hop from tills up to a floating "Tola" rate board, a delivery tricycle drives past, a ceiling fan spins, and a lamp buzzes. Moment: every till flashes mint "PAID ✓" at once. Variants: dusk, night, day, Citrus, Plum.

@@ -1,0 +1,18 @@
+{
+  "date": "2026-12-20",
+  "theme": "Tola Business Money Kit",
+  "description": "Kit for Tola, a fictional financial operating system for African businesses: dashboard icons, a crayon doodle pack, a 3D card-terminal hero, product cards, a bulk-payouts banner, a payouts API release video, a season's greetings story and an isometric market-corner scene.",
+  "palette": [
+    "#FDF3F8",
+    "#F7DDEB",
+    "#3A1F4A",
+    "#FF7EB6",
+    "#8A7BFF",
+    "#4FD1C5"
+  ],
+  "direction": {
+    "palette": "Candy",
+    "fonts": "Neon street"
+  },
+  "idea": "The financial operating system for African businesses"
+}
