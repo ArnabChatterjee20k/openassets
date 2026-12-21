@@ -1,0 +1,18 @@
+{
+  "date": "2026-12-21-2",
+  "theme": "Plinth 3D Progress Kit",
+  "description": "Kit for Plinth, a fitness app that turns a 30-second phone scan into a 3D model of your body and lines up every weekly scan so you can see what changed: app icons, doodles, a 3D scan hero, feature cards, a banner, a milestone story and a channel intro.",
+  "palette": [
+    "#FFFDF2",
+    "#FFE45C",
+    "#000000",
+    "#FF5C8A",
+    "#5C8AFF",
+    "#00D1A0"
+  ],
+  "direction": {
+    "palette": "Neo-brutalist",
+    "fonts": "Brutalist"
+  },
+  "idea": "See your fitness progress in 3D"
+}
