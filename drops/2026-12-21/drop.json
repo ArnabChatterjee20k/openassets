@@ -1,0 +1,18 @@
+{
+  "date": "2026-12-21",
+  "theme": "Rankfront Rank Radar Kit",
+  "description": "Kit for Rankfront, an open-source Google Maps rank heatmap tracker for local SEO: dashboard icons, doodles, a rank-pin hero, feature cards, a launch banner, an event video, a contributor thank-you and an isometric radar scene.",
+  "palette": [
+    "#0D1B1E",
+    "#16302F",
+    "#EAF4EF",
+    "#D4FF3A",
+    "#3FA7A0",
+    "#FF5A36"
+  ],
+  "direction": {
+    "palette": "Storm Teal",
+    "fonts": "Activist"
+  },
+  "idea": "Open source Google Maps rank heatmaps for local SEO"
+}
