@@ -1,0 +1,18 @@
+{
+  "date": "2026-12-22-3",
+  "theme": "Brasa Hot-Food Delivery Kit",
+  "description": "Launch kit for Brasa, a restaurant-delivery app: in-app icons, doodle stickers, a 3D burger hero, feature cards, a free-delivery banner, a live-tracking announcement and a flash-deal countdown.",
+  "palette": [
+    "#1A0A06",
+    "#2E120B",
+    "#FFEDE0",
+    "#FF4D00",
+    "#FFB000",
+    "#FF2E63"
+  ],
+  "direction": {
+    "palette": "Lava",
+    "fonts": "70s sunshine"
+  },
+  "idea": "Food Delivery App"
+}
