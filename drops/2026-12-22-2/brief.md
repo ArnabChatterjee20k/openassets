@@ -1,0 +1,23 @@
+# Sala Webinar & Live Event Kit — brief
+
+**Use case.** Sala is a webinar platform for B2B marketing teams: branded registration pages, a live stage with Q&A and hand-raise, and on-demand replays that keep capturing leads. Its flagship series, *Sala Live*, runs "The Pipeline Playbook" on **Thu 21 Jan 2027, 11:00 ET** with Dana Okafor (VP Marketing, Fieldnote). The team needs in-app icons, a doodle pack for the event page, a hero ticket, three feature cards, a registration banner, a "we're live in…" countdown with speaker lower-third, and a "you're registered" story greeting.
+
+**Idea.** A webinar as a gallery opening. Every asset is staged inside an **arched niche** (a proscenium / museum alcove) on lilac plaster, with a single soft spotlight falling into it. Sculpted Gloock headlines sit like engraved wall text; Space Mono reads like the little museum label beside a work ("SALA LIVE — No. 07 · 45 min · Free").
+
+**Reference.** Art Deco theatre prospectuses and 1930s exhibition invitations (arches, plinths, stepped frames), crossed with contemporary museum wall-label typography.
+
+**Palette "Lilac Haze" (light).** `#E9E3F5` lilac plaster (bg) · `#D6CCEC` niche / card stock (surface) · `#231942` aubergine ink (outlines, small text) · `#5E4AE3` stage violet (accent: arch fill, hero words, CTA) · `#F49CBB` rose spotlight (accent2: light pools, glows) · `#2EC4B6` teal "LIVE" dot (pop: only the live indicator / one spark). Variants borrow Ink & Gold (black-tie gala), Ultraviolet Club, Nordic Frost, Sunset Sorbet and Terracotta.
+
+**Type "Gallery".** Gloock for hero words (sculpted, tight −0.02em, large); Syne 700/800 for copy and names; Space Mono uppercase wide-tracked (0.24em+) for labels, dates, timers and chips.
+
+**Motif.** The arch + the spotlight + the teal LIVE dot. Each asset has an arched frame (or arch-shaped crop), one rose light pool, and exactly one teal pop.
+
+**Assets.**
+- **Icons** (Sala app UI): Event Date (CalendarCheck), Speaker (MicrophoneStage), Attendees (UsersThree), Registration (Ticket), Go Live (Broadcast), Raise Hand (HandPalm), Q&A (ChatCircleDots), Slides (PresentationChart). Solid black default; regular / bold / thin / duotone / tile / gala variants.
+- **Stickers:** marks — Loop Arrow ("save your seat" pointer), Scribble Circle, Sparkle Trio; objects — Stage Mic, Admission Ticket, and one mascot "Q", a round speech bubble with a face asking a question.
+- **3D hero "Event Ticket":** a chunky rounded admission ticket with notched sides, a perforation line, a stub with a raised arch emblem and a teal LIVE gem. Idle: gem blinks, stub breathes on its perforation; hover tears the stub open a little; click flips the ticket. clay / glossy / metal / glass; calm / live mood.
+- **Cards:** Live Stage (white studio mic, glowing grille band), Q&A (white speech bubble, three glowing dots that ripple), Replays (white play-button puck with a glowing progress ring).
+- **Banner "Webinar Registration":** right — an arched violet niche with a spotlight cone, a mic on a plinth and a date tile "21 JAN"; speaker chip (optional headshot) anchored right; left — eyebrow "SALA LIVE · No. 07", headline "The Pipeline Playbook", body, date line, CTA "Save my seat". Strip drops body/chip; square stacks niche over copy.
+- **Scene "Live Stage"** — archetype **place / diorama**, because a webinar *is* a venue (the previous kit used interface-as-stage): an isometric stage platform with an arched backdrop screen showing slides, a speaker at a podium, two spotlights with sweeping cones, a camera on a tripod with a blinking tally, floating audience video tiles and a Q&A bubble. Loops: spotlight sway, tally blink, slide bars growing, reactions floating up, tiles bobbing. Moment: the ON AIR sign flashes and a burst of hearts rises.
+- **Video "Live Countdown"** (tech, 1920×1080, 10 s, 120 BPM): bar 1 — arch draws in, eyebrow "STARTING SOON", title sweeps in; a 6→1 countdown ticks inside the arch every two beats, each with a ring; bar 2 — agenda chips pop on beats; bar 4 downbeat — hit: flash, double shockwave, "LIVE · ON AIR" with a teal dot, chips exit; then the speaker lower-third (arch-cropped photo optional, name, role) slides in on the next beat and a "1,284 watching" counter ticks up; hold with dust, breathing spotlight and a title glint; fade.
+- **Video "You're Registered"** (greeting, 1080×1920 story, 8 s, 120 BPM): beat 1 — "Hi Priya," rises; beat 3 — ticket slides up into the arch, stub stamps "ADMIT ONE" with a flash; bar 2 — event title sweeps in, date/time words; bar 3 — "Add to calendar" CTA pops, glint; hold with floating sparkles; fade.

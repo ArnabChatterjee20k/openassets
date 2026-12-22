@@ -1,0 +1,18 @@
+{
+  "date": "2026-12-22-2",
+  "theme": "Sala Webinar & Live Event Kit",
+  "description": "Gallery-opening themed kit for Sala, a B2B webinar platform: app icons, event-page doodles, a 3D admission ticket, feature cards, a registration banner, a live countdown with speaker lower-third and a 'you're registered' story.",
+  "palette": [
+    "#E9E3F5",
+    "#D6CCEC",
+    "#231942",
+    "#5E4AE3",
+    "#F49CBB",
+    "#2EC4B6"
+  ],
+  "direction": {
+    "palette": "Lilac Haze",
+    "fonts": "Gallery"
+  },
+  "idea": "Webinar & Live Event"
+}
