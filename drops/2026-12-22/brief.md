@@ -1,0 +1,23 @@
+# Overlap Team Calendar Kit — brief
+
+**Use case.** Overlap is a shared calendar for teams of 10–200 who live in Slack and Google Calendar: everyone's time off, sick days, public holidays, birthdays, work anniversaries and on-call shifts in one week view, across time zones, with a Monday digest posted to #general ("3 people out this week"). Managers use it to plan sprints; ICs use it to avoid booking a meeting with someone on a beach. The team needs app icons, a doodle pack for the landing page, a hero object, three feature cards (Time Off, Birthdays, Time Zones), a "who's out" banner, an all-hands lower-third and the 2.0 launch film.
+
+**Idea.** Calendars printed in riso. Each teammate's schedule is one fluoro ink — pink for one person, blue for another — and where their blocks overprint (multiply) a third colour appears: the overlap, the hour when everyone's in. The product's promise becomes a print technique. Paper stock, slightly misregistered blocks, halftone dots, bold tear-off calendar pages.
+
+**Reference.** Risograph zines and gig posters (Hato Press, Colour Code) crossed with Swiss desk calendars and Ken Garland's playful information graphics.
+
+**Palette "Risograph" (light).** `#F4EFE6` paper (bg) · `#EAE2D3` card stock (surface) · `#1F2A6B` riso navy (ink: outlines, small text) · `#FF48B0` fluoro pink (accent: teammate A, CTA, hero words) · `#0078BF` riso blue (accent2: teammate B, "today") · `#FFE800` yellow (pop: one spark, a birthday, a highlight). Overprint of pink × blue ≈ `#4A2F7C` violet — appears only via `mix-blend-mode: multiply`. Variants borrow Bauhaus, Memphis, Candy, Blueprint and Mid-century.
+
+**Type "Art school".** Syne 800 for hero words (wide, tight −0.03em, can crop); Bricolage Grotesque for copy; Major Mono Display for labels, dates and chips (lowercase, wide-tracked).
+
+**Motif.** Overprinted blocks: two translucent ink bars (pink + blue) slightly misregistered, multiplying into violet where they cross, plus a tear-off calendar page with a big date numeral. Yellow appears once per asset.
+
+**Assets.**
+- Icons (in-app UI): team calendar (CalendarDots), team (UsersThree), time off (AirplaneTilt), birthdays (Cake), time zones (GlobeHemisphereWest), shift swap (Swap), sick day (Bandaids), reminders (BellRinging). Solid black default; regular / bold / thin / duotone / tile / riso variants.
+- Stickers: marks — Loop Arrow, Scribble Circle, Sparkle Pop; objects — Calendar Page (the one mascot: "Datey", a tear-off page with a face), Paper Plane (time off), Birthday Cupcake.
+- 3D hero "Desk Calendar": a chunky rounded flip calendar on an easel stand: two binder rings, a big page with a grid of day tiles; a pink and a blue event bar sit across the week; a yellow "today" tile. Idle: today tile pulses, event bars breathe, top page flutters; hover lifts the page; click flips the page over. Materials clay / glossy / metal / glass; calm / busy mood.
+- Cards: Time Off (white suitcase, glowing handle), Birthdays (white cake, glowing candle flame), Time Zones (white globe on a stand, glowing equator ring).
+- Banner "Who's Out This Week": left — "See who's out before you book." + body + CTA "Add to Slack — free"; right — a week grid card (Mon–Fri) with teammate rows, overprinted pink/blue time-off bars, a yellow birthday dot, offset navy shadow. Strip drops body; square stacks.
+- Scene "Team Week Board" — archetype **interface as stage**, because Overlap *is* the shared week view: a giant isometric calendar board lies on the paper floor; tiny teammates stand on their days; a paper plane takes off from Thursday (time off), coloured blocks drop into slots, a clock tower of time zones spins, and the moment: a birthday cake pops up on Friday with a yellow confetti burst. Loops: blocks bob, plane circles, clock hands spin, Slack-style notification blinks, sparkles twinkle.
+- Video "All-Hands Lower Third" (lower-third, 1920×1080, 6 s, 120 BPM): beat 1 — pink then blue riso bars slide in misregistered from the left and overprint; beat 2 — name sweeps in (Syne), role words in; beat 3 — date chip "out 24 dec – 2 jan" pops with a yellow dot; optional headshot in a circle punched through the bars; hold with drifting halftone and a breathing overlap; bar 3 end — bars wipe out to the left.
+- Video "Overlap 2.0 Launch" (launch, 1080×1080, 8 s, 120 BPM): bar 1 — calendar page tears off per beat (Mon, Tue, Wed…), blocks drop into a week grid; bar 2 downbeat — two huge blocks slam together, overprint flash to violet, "OVERLAP 2.0" stamps in; bar 3 — feature chips pop on beats ("Time off", "Birthdays", "12 time zones"); bar 4 — CTA "Live in Slack · overlap.team", optional product screenshot card, exit wipe.

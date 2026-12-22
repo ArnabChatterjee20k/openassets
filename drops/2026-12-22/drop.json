@@ -1,0 +1,18 @@
+{
+  "date": "2026-12-22",
+  "theme": "Overlap Team Calendar Kit",
+  "description": "Riso-printed kit for Overlap, a shared team calendar for time off, birthdays and time zones that lives in Slack: icons, doodles, a 3D desk calendar, feature cards, a who's-out banner, an all-hands lower-third, a 2.0 launch film and an isometric week board.",
+  "palette": [
+    "#F4EFE6",
+    "#EAE2D3",
+    "#1F2A6B",
+    "#FF48B0",
+    "#0078BF",
+    "#FFE800"
+  ],
+  "direction": {
+    "palette": "Risograph",
+    "fonts": "Art school"
+  },
+  "idea": "Google Calendar, for teams"
+}
