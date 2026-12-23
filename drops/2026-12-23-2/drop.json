@@ -1,0 +1,18 @@
+{
+  "date": "2026-12-23-2",
+  "theme": "Pomelo Hiring Campaign Kit",
+  "description": "Recruiting kit for Pomelo, a restaurant shift-scheduling app opening 24 roles: careers icons, doodles, a 3D hiring badge, track cards, a we're-hiring banner, an open-house invite, a candidate thank-you and an animated hiring pipeline.",
+  "palette": [
+    "#FFF8E1",
+    "#FFE9A8",
+    "#1C2B1A",
+    "#FF7A00",
+    "#2BB24C",
+    "#FF3D7F"
+  ],
+  "direction": {
+    "palette": "Citrus Pop",
+    "fonts": "Gallery"
+  },
+  "idea": "Hiring Campaign"
+}
