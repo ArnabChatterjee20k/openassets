@@ -1,0 +1,18 @@
+{
+  "date": "2026-12-23-4",
+  "theme": "Softbody Online Course Kit",
+  "description": "Enrollment kit for Softbody, a six-week beginner 3D course: lesson-player icons, doodle stickers, an inflated graduation cap, feature cards, an enrollment banner, a course trailer, an instructor lower third, an animated six-week climb and a progress widget.",
+  "palette": [
+    "#DADDE3",
+    "#C3C8D1",
+    "#101219",
+    "#3D5AFE",
+    "#B8C0CC",
+    "#FF3DB4"
+  ],
+  "direction": {
+    "palette": "Chrome Y2K",
+    "fonts": "Friendly app"
+  },
+  "idea": "Online Course"
+}
