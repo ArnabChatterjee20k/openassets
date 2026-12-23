@@ -1,6 +1,6 @@
 ---
 name: asset-craft
-description: Quality bar, craft techniques and the mandatory visual review loop for generating assets (icons, 3D icons, banners, Remotion video templates) in this repo. Load before creating or editing anything under drops/.
+description: Quality bar, craft techniques and the mandatory visual review loop for generating assets (icons, 3D icons, banners, Remotion video templates, pixel widgets) in this repo. Load before creating or editing anything under drops/.
 ---
 
 # Asset craft
@@ -181,6 +181,40 @@ The brief must name the archetype and say why it fits ("openfeed → process mac
 - **Light makes it:** soft cast shadows (blurred polygons offset away from the light), window light spilling onto the ground, a moon or sun halo, glow filters on lamps and neon.
 - **Spin things in the right plane:** turbine blades and fans live in an isometric face plane (`matrix(-cos30, 0.5, 0, 1, …)` for planes facing right). Fake a horizontal rotation with `scale(1 0.5)` around a rotating group.
 - Give the sky its own life: a character or vehicle crossing the moon (`animateMotion`), twinkling stars, drifting clouds.
+
+### Pixel widgets (dithered live cards)
+
+A home-screen or dashboard card: a small pixel-art world, dithered to four tones, with a few crisp words on top. The scene is the asset. A big number and a scrubbable strip are optional parts, added only when the product needs them.
+
+**The widget is about the kit's product, not about weather.** The first reference shows a lake in the rain only because its kit is a weather app. Before drawing, answer these questions in the brief:
+
+1. **Scene:** where does this product happen? Draw that place or object with the product's own people and things in it.
+2. **Number (only if necessary):** is there one live figure the user opens the app to check, like minutes left? If yes, make it the hero. If you have to invent one, leave it out: the name and a short status line are enough, and the scene gets the space.
+3. **Strip (only if necessary):** does the product have a real timeline of 12–30 slots (minutes of the trip, days of the month, hours)? If not, leave it out and let the scene fill the card.
+4. **Scrub (with a strip):** what visibly changes in the scene from the first slot to the last? If nothing does, drop the strip.
+
+| Product | Number | Strip | Scene, and what changes |
+|---|---|---|---|
+| Food delivery | minutes left | minutes of the order | night street: courier at the grill → riding → at your door |
+| Workout tracker | reps, km or streak days | days of the month | gym or track: more plates on the bar, lamps going out late |
+| Podcast or music | none | loudness over the episode | studio desk: tape reels turn, the ON AIR lamp lights on loud parts |
+| Hiring | none | none | office at dusk: a lit empty desk with a name card, colleagues at work around it |
+| Payments or shop | orders today | hours | shop counter: parcels pile up, the shutter opens and closes |
+| Dev tools | build seconds | recent builds | server room: racks light up, one turns red on a failed build |
+| Reading or study | none | chapters | desk by a window: the book stack shrinks, the candle burns down |
+
+Don't reuse a scene from another kit, and don't fall back on the lake, mountains or rain. Weather may only appear when the product is about it.
+
+- Copy the structure of `drops/2026-12-22-3/widgets/order-tracker` (a street that scrolls, a character, three stages) and `drops/2026-10-29/widgets/hourly-forecast` (a landscape whose light follows the hour).
+- `scene(ctx, f)` paints **greys only**: `lum(0)` darkest, `lum(1/3)`, `lum(2/3)`, `lum(1)` lightest are solid; values between are dithered. Use `lumGradient()` for skies and walls and `shadeArea()` + `softNoise()` for smoke, water and haze. Coordinates are card design px, whatever the pixel size.
+- `pixels(ctx, f)` paints crisp shapes in `f.c` colours only (other colours snap to the nearest). Put characters, sparks, lamps, bars, the marker and the number here. Half-transparent pixels are dropped, so fade by stepping to a darker tone. Outline a character in `dark` so it stands off the dither. Hairlines are `f.px` wide.
+- The number, when there is one, is `pixelText()` (digits and a few signs), 130–150 px tall, with a hard shadow. Words are HTML children, set in the kit's font, and static between scrubs: exports rasterise them once. Name + status sit opposite the number, or top left without one.
+- The strip, when there is one, is `pixelBars()` with `useScrub()`. Give the selected slot a **marker shaped like the product's thing** (a flame, a drop, a parcel) at `slotX(area, n, f.pos)`. Label 3–4 slots below. Everything that depends on the slot reads `f.pos`, which eases between slots.
+- **Every part is removable.** Spread `...widgetParts.title`, `...widgetParts.number` and `...widgetParts.strip` into the schema for the parts the widget has, and respect `showTitle` / `showNumber` / `showStrip`. With the strip off, pass `scrub={{ …, area: null }}` so the scene keeps its slot, and `ctx.translate()` the scene down so it fills the card (see `drop(p)` in both references). Include one scene-led variant with parts off, and check it leaves no hole.
+- Motion: use `f.wave(cycles)` and `f.cycle(cycles, phase)`, which always loop, and `scatter(i, salt)` for particles. Don't use `rand()` for particles, because its values clump. Slot-driven movement must also look right when held still at any slot.
+- Tone: keep the area behind type dark and quiet, one bright area in the scene, and `accent` on one or two small things. The bottom 25–30% is solid `lum(0)` when there is a strip.
+- Schema: `ditherSchema()` with a dark → light ramp in one hue family, a warm off-white `ink`, and a `backdrop` that contrasts with the card. Add the product's own fields (names, status words, the current slot). 4–5 variants: other palettes, other stages of the strip, other plausible businesses.
+- Review: `pnpm stills` shows the loop at four times, the strip scrubbed to 0 / 35 / 85 / 100%, and every variant at rest, mid-loop and scrubbed. Check that the scene reads as the product with the text covered, that scrubbed frames tell a story, that nothing crosses the words, and that the marker isn't crowded by its neighbours.
 
 ## Pitfalls already hit (don't repeat)
 

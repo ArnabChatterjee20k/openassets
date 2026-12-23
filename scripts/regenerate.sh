@@ -4,7 +4,7 @@
 #
 #   ./scripts/regenerate.sh 2026-10-30/scenes/reading-room "Use a process-machine concept"
 #
-# Env: MAX_TURNS (default 150), CLAUDE_MODEL (default claude-opus-5-5).
+# Env: MAX_TURNS (default 150), CLAUDE_MODEL (default claude-opus-5-6).
 set -euo pipefail
 cd "$(dirname "$0")/.."
 
@@ -36,7 +36,7 @@ EOF
 
 echo "→ claude -p regenerating $ID …"
 claude -p "$(cat .daily/regen-prompt.md)" \
-  --model "${CLAUDE_MODEL:-claude-opus-5-5}" \
+  --model "${CLAUDE_MODEL:-claude-opus-5-6}" \
   --allowedTools "Read,Glob,Grep,Skill,Edit(drops/$DATE/**),Bash(pnpm validate:*),Bash(pnpm stills:*),WebFetch(domain:www.remotion.dev)" \
   --max-turns "${MAX_TURNS:-150}" \
   --output-format text | tee .daily/regen.log

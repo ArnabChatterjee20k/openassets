@@ -32,6 +32,7 @@ export function createBackend({ endpoint, projectId, apiKey, databaseId, collect
     variants: m.variants,
     ...(m.video ? { video: m.video } : {}),
     ...(m.scene ? { scene: m.scene } : {}),
+    ...(m.widget ? { widget: m.widget } : {}),
     editor_url: editorUrl(m.id),
   });
 

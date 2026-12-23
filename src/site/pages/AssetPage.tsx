@@ -173,6 +173,11 @@ function Editor({ id, mod, query }: { id: string; mod: AssetModule; query: URLSe
       { label: 'MP4 loop', run: () => renderJob('loop', async (p) => (await import('@/renderers/sceneExport')).renderSceneLoop(mod, values, p), `${name}-loop`) },
     );
     void sc;
+  } else if (mod.meta.kind === 'widget') {
+    exports.push(
+      { label: 'PNG', run: () => renderJob('PNG', async () => ({ blob: await (await import('@/renderers/widgetExport')).widgetPng(mod, values), ext: 'png' }), name) },
+      { label: 'Video loop', run: () => renderJob('loop', async (p) => (await import('@/renderers/widgetExport')).widgetLoop(mod, values, p), `${name}-loop`) },
+    );
   } else if (mod.meta.kind === 'banner') {
     exports.push({
       label: `PNG ${BANNER_SIZES[bannerSize].width}×${BANNER_SIZES[bannerSize].height}`,
@@ -237,6 +242,14 @@ function Editor({ id, mod, query }: { id: string; mod: AssetModule; query: URLSe
                   {a}
                 </button>
               ))}
+            </div>
+          )}
+          {kind === 'widget' && (
+            <div className="segmented">
+              <button className={paused ? '' : 'on'} onClick={() => setPaused(!paused)}>
+                {paused ? 'play' : 'playing'}
+              </button>
+              <span className="muted hint">point at the strip, or focus it and use the arrow keys</span>
             </div>
           )}
           {kind === 'scene' && (
