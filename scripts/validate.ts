@@ -114,13 +114,29 @@ for (const a of assets) {
     const sc = mod.scene;
     if (!sc || sc.width < 200 || sc.height < 200 || !(sc.loop > 0)) err(where, 'scene config {width,height,loop} required');
   }
+  if (a.kind === 'widget') {
+    const w = mod.widget;
+    if (!w || w.width < 200 || w.height < 200 || !(w.loop >= 2 && w.loop <= 16)) err(where, 'widget config {width,height,loop} required (loop 2-16 s)');
+    const shape = Object.keys((mod.schema as z.AnyZodObject).shape ?? {});
+    const missing = ['dark', 'shade', 'mid', 'light', 'ink', 'accent', 'backdrop', 'pixel', 'dither', 'framed', 'animate'].filter((k) => !shape.includes(k));
+    if (missing.length) err(where, `widget schema must extend ditherSchema() from @/kit (missing ${missing.join(', ')})`);
+  }
+  if (a.kind === 'widget') {
+    // Whatever sits on the scene must be removable in the editor.
+    const src = readFileSync(path.join(ROOT, a.file), 'utf8');
+    const shape = Object.keys((mod.schema as z.AnyZodObject).shape ?? {});
+    for (const [re, field, part] of [[/\bpixelText\(/, 'showNumber', 'number'], [/\bpixelBars\(/, 'showStrip', 'strip']] as const) {
+      if (re.test(src) && !shape.includes(field)) err(where, `the ${part} must be removable: spread widgetParts.${part} from @/kit into the schema and honour ${field}`);
+    }
+  }
   // Server-render the DOM kinds to catch runtime errors cheaply.
-  if (a.kind === 'icon' || a.kind === 'sticker' || a.kind === 'banner' || a.kind === 'scene') {
+  if (a.kind === 'icon' || a.kind === 'sticker' || a.kind === 'banner' || a.kind === 'scene' || a.kind === 'widget') {
     for (const v of variantNames(mod)) {
       try {
         const html = renderToStaticMarkup(createElement(mod.default, { ...resolveParams(mod, v), ...BANNER_SIZES.og }));
         if ((a.kind === 'icon' || a.kind === 'sticker' || a.kind === 'scene') && !/^<svg[^>]*viewBox=/.test(html)) err(where, `${a.kind} must render a root <svg> with a viewBox`);
         if (a.kind === 'sticker' && !/viewBox="0 0 256 256"/.test(html.slice(0, 200))) err(where, 'stickers render inside <Sticker> (viewBox 0 0 256 256)');
+        if (a.kind === 'widget' && !/^<div data-pixel-widget/.test(html)) err(where, 'widgets must render a single <PixelWidget> from @/kit as the root');
         if (a.kind === 'scene' && /@keyframes|animation\s*:/.test(html)) err(where, 'scenes animate with SMIL (<animate>…), not CSS animations, so exports and seeking work');
       } catch (e) {
         err(where, `variant "${v}" threw during render: ${e}`);

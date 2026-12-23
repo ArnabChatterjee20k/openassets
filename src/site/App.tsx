@@ -8,7 +8,7 @@ import { LoginPage } from './pages/LoginPage';
 import { GalleryPage } from './pages/GalleryPage';
 import { AccountProvider, useAccount } from './account';
 
-const NAV_KINDS: Kind[] = ['scene', 'card3d', 'icon3d', 'video', 'banner', 'sticker', 'icon'];
+const NAV_KINDS: Kind[] = ['scene', 'widget', 'card3d', 'icon3d', 'video', 'banner', 'sticker', 'icon'];
 
 export function App() {
   const { path, query } = useRoute();

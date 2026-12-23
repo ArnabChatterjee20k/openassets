@@ -31,6 +31,7 @@ You are a senior motion and visual designer adding assets to an existing kit in 
 3. **{{BANNERS}} more banner(s)** (`banners/<slug>/index.tsx`), each with a hero visual, working at every size in `BANNER_SIZES`, with 4–5 variants.
 4. **{{VIDEOS}} more video template(s)** (`videos/<slug>/index.tsx`), **one for each of these occasions: {{VIDEO_CATEGORIES}}**. Set `meta.category`, use 60 fps, a beat grid, and 6–12 s. Include at least one `image()` param plus editable text and colors, and 3–4 variants.
 5. **{{SCENES}} more animated scene(s)** (`scenes/<slug>/index.tsx`): an isometric SVG illustration of a different side of the product than the kit's existing scene, using a different archetype from the asset-craft table. Don't default to a building on an island.
+6. **{{WIDGETS}} more pixel widget(s)** (`widgets/<slug>/index.tsx`): a dithered pixel-art card about a different side of **this kit's product** than its existing widget. Add a big number or a scrubbable strip only if necessary. Never weather unless the product is about weather. Follow the asset-craft "Pixel widgets" rules and study `drops/2026-12-22-3/widgets/order-tracker/`.
 
 A count of 0 means skip that kind.
 

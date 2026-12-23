@@ -8,7 +8,7 @@
 // APPEND=1 instead adds new assets to the day's latest kit (same theme and
 // visual direction). .daily/mode says which ("new" or "append").
 //
-// Env overrides: DATE (the day), APPEND=1, THEME, ICONS, STICKERS, ICONS3D, CARDS3D, BANNERS, VIDEOS, SCENES (counts per kind).
+// Env overrides: DATE (the day), APPEND=1, THEME, ICONS, STICKERS, ICONS3D, CARDS3D, BANNERS, VIDEOS, SCENES, WIDGETS (counts per kind).
 import { existsSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs';
 import path from 'node:path';
 import { VIDEO_CATEGORIES, type VideoCategory } from '../src/lib/types';
@@ -36,6 +36,7 @@ const counts = {
   banners: Number(process.env.BANNERS ?? 1),
   videos: Number(process.env.VIDEOS ?? 2),
   scenes: Number(process.env.SCENES ?? 1),
+  widgets: Number(process.env.WIDGETS ?? 1),
 };
 
 // When appending, the kit's own drop doesn't count as history.
@@ -122,6 +123,7 @@ const prompt = template
   .replaceAll('{{BANNERS}}', String(counts.banners))
   .replaceAll('{{VIDEOS}}', String(counts.videos))
   .replaceAll('{{SCENES}}', String(counts.scenes))
+  .replaceAll('{{WIDGETS}}', String(counts.widgets))
   .replaceAll('{{VIDEO_CATEGORIES}}', categories.join(', '));
 
 mkdirSync(path.join(ROOT, '.daily'), { recursive: true });

@@ -763,6 +763,18 @@ button.ghost {
   padding: 0 4px;
 }
 
+/* Pixel widgets keep their own aspect ratio, centred in the 4:3 preview. */
+.widget-fill {
+  display: grid;
+  place-items: center;
+}
+
+.stage-widget > div {
+  width: 100%;
+  max-width: 640px;
+  margin: 0 auto;
+}
+
 .stage-card3d {
   padding: 24px;
   background: #050507;

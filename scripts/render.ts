@@ -19,7 +19,7 @@ import { ROOT, argValue, fail, hasFlag, latestDrop, launchBrowser, loadAssets, l
 import { bundleVideos, renderPoster, renderVideo } from './lib/remotion';
 
 const date = argValue('drop') ?? latestDrop() ?? fail('no drops found');
-const kinds = ((argValue('kinds')?.split(',') as Kind[]) ?? ['icon', 'sticker', 'icon3d', 'card3d', 'banner', 'video', 'scene']).filter(
+const kinds = ((argValue('kinds')?.split(',') as Kind[]) ?? ['icon', 'sticker', 'icon3d', 'card3d', 'banner', 'video', 'scene', 'widget']).filter(
   (k) => !(k === 'video' && hasFlag('no-video')),
 );
 
@@ -52,7 +52,7 @@ for (const a of assets.filter((a) => a.kind === 'icon' || a.kind === 'sticker'))
 }
 
 // ---- Banners & 3D: headless browser ----------------------------------------
-const browserAssets = assets.filter((a) => a.kind === 'banner' || a.kind === 'icon3d' || a.kind === 'card3d' || a.kind === 'scene');
+const browserAssets = assets.filter((a) => a.kind === 'banner' || a.kind === 'icon3d' || a.kind === 'card3d' || a.kind === 'scene' || a.kind === 'widget');
 if (browserAssets.length) {
   const { server, url } = await startSite();
   const browser = await launchBrowser();
@@ -60,6 +60,7 @@ if (browserAssets.length) {
     for (const a of browserAssets) {
       if (a.kind === 'banner') await renderBanner(browser, url, a);
       else if (a.kind === 'scene') await renderScene(browser, url, a);
+      else if (a.kind === 'widget') await renderWidget(browser, url, a);
       else if (a.kind === 'card3d') await renderCard(browser, url, a);
       else await render3D(browser, url, a);
       log(`  ✓ ${a.id}`);
@@ -95,6 +96,15 @@ async function renderCard(browser: Browser, url: string, a: LoadedAsset) {
   for (const v of variantNames(a.mod)) {
     const page = await shoot(browser, renderUrl(url, a.id, { variant: v, t: '0' }), CARD3D_SIZE, 2);
     write(path.join(OUT, a.id, v, `${a.slug}.png`), await page.locator('#target').screenshot());
+    await page.close();
+  }
+}
+
+async function renderWidget(browser: Browser, url: string, a: LoadedAsset) {
+  const { width, height } = a.mod.widget!;
+  for (const v of variantNames(a.mod)) {
+    const page = await shoot(browser, renderUrl(url, a.id, { variant: v, t: '0' }), { width, height }, 2);
+    write(path.join(OUT, a.id, v, `${a.slug}.png`), await page.locator('#target').screenshot({ omitBackground: true }));
     await page.close();
   }
 }

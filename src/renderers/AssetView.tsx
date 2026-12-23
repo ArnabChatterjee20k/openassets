@@ -6,6 +6,7 @@ import type { Angle, MotionMode, SceneHandle } from './Scene3D';
 import { LazyPlayer as Player, LazyScene3D as Scene3D, LazyThumbnail as Thumbnail } from './lazy';
 import { SceneView } from './SceneView';
 import { BeamCard } from './BeamCard';
+import { WidgetStage } from '@/kit/dither';
 
 export interface ViewOptions {
   /** Key of BANNER_SIZES for banners. */
@@ -17,8 +18,10 @@ export interface ViewOptions {
   frame?: number;
   /** 3D: fixed motion time in seconds (deterministic stills). */
   time?: number;
-  /** Scenes: hold the animation (live view). */
+  /** Scenes and widgets: hold the animation (live view). */
   paused?: boolean;
+  /** Widgets: hold the scrub strip at this point, 0..1 (stills). */
+  slot?: number;
   /** 3D: 'default' rests and animates on interaction; 'interaction' loops. */
   motion?: MotionMode;
   /** Scale banner/video down to fit parent width (true) or render at native size (false). */
@@ -93,6 +96,19 @@ export function AssetView({ mod, params, opts = {} }: { mod: AssetModule; params
       <div style={{ width: '100%', aspectRatio: `${sc.width} / ${sc.height}`, ...(fit ? {} : { width: sc.width, height: sc.height }) }}>
         <SceneView Component={Comp} params={params} time={opts.time} paused={opts.paused} nodeRef={opts.nodeRef} />
       </div>
+    );
+  }
+
+  if (kind === 'widget') {
+    const { width, height } = mod.widget!;
+    return (
+      <FitBox width={width} height={height} fit={fit}>
+        <div ref={opts.nodeRef} style={{ width, height }}>
+          <WidgetStage.Provider value={{ time: opts.time, playing: !opts.paused, interactive: !!opts.interactive, slot: opts.slot }}>
+            <Comp {...params} />
+          </WidgetStage.Provider>
+        </div>
+      </FitBox>
     );
   }
 

@@ -9,3 +9,4 @@ export * from './motion3d';
 export * from './iso';
 export * from './beam';
 export * from './sketch';
+export * from './dither';

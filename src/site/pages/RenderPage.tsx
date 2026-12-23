@@ -80,6 +80,16 @@ export function RenderPage({ id, query }: { id: string; query: URLSearchParams }
     );
   }
 
+  if (mod.meta.kind === 'widget') {
+    const { width, height } = mod.widget!;
+    const slot = query.get('slot');
+    return (
+      <div id="target" style={{ width, height }}>
+        <AssetView mod={mod} params={params} opts={{ fit: false, time: Number(query.get('t') ?? 0), slot: slot === null ? undefined : Number(slot) }} />
+      </div>
+    );
+  }
+
   const size = mod.meta.kind === 'banner' ? BANNER_SIZES[query.get('size') ?? 'og'] : { width: mod.video!.width, height: mod.video!.height };
   return (
     <div id="target" style={{ width: size.width, height: size.height }}>

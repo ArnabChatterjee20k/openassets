@@ -81,6 +81,7 @@ function build(a: LoadedAsset, drop: DropInfo): Indexed {
     variants: variantNames(a.mod),
     ...(a.mod.video ? { video: a.mod.video } : {}),
     ...(a.mod.scene ? { scene: a.mod.scene } : {}),
+    ...(a.mod.widget ? { widget: a.mod.widget } : {}),
   };
   metadata.hash = createHash('sha256').update(text).update(JSON.stringify(metadata)).digest('hex').slice(0, 16);
   return { $id: docId(a.id), text, metadata };

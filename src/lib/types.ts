@@ -1,7 +1,7 @@
 import type { ComponentType } from 'react';
 import type { z } from 'zod';
 
-export type Kind = 'icon' | 'sticker' | 'icon3d' | 'card3d' | 'banner' | 'video' | 'scene';
+export type Kind = 'icon' | 'sticker' | 'icon3d' | 'card3d' | 'banner' | 'video' | 'scene' | 'widget';
 
 /** Directory name under drops/<date>/ for each kind. */
 export const KIND_DIRS: Record<Kind, string> = {
@@ -12,6 +12,7 @@ export const KIND_DIRS: Record<Kind, string> = {
   banner: 'banners',
   video: 'videos',
   scene: 'scenes',
+  widget: 'widgets',
 };
 export const DIR_KINDS = Object.fromEntries(Object.entries(KIND_DIRS).map(([k, d]) => [d, k])) as Record<string, Kind>;
 
@@ -23,6 +24,7 @@ export const KIND_LABELS: Record<Kind, string> = {
   banner: 'Banners',
   video: 'Video Templates',
   scene: 'Scenes',
+  widget: 'Pixel Widgets',
 };
 
 /** Occasions/use-cases for video templates. The daily drop rotates through these. */
@@ -65,6 +67,13 @@ export interface SceneConfig {
   loop: number;
 }
 
+/** Pixel widgets: card size in px and loop length in seconds. */
+export interface WidgetConfig {
+  width: number;
+  height: number;
+  loop: number;
+}
+
 /** Light-beam project cards: a small 3D object on a dark card lit by seeded beams. */
 export const CARD3D_SIZE = { width: 592, height: 210 };
 
@@ -91,6 +100,7 @@ export const BANNER_SIZES: Record<string, BannerSize> = {
  * - banner: default export renders a full-bleed element of size props.width x props.height
  * - video:  default export is a Remotion composition component; `video` config required
  * - scene:  default export renders one root <svg viewBox> animated with SMIL; `scene` config required
+ * - widget: default export renders one <PixelWidget> from @/kit with a ditherSchema(); `widget` config required
  */
 export interface AssetModule<S extends z.AnyZodObject = z.AnyZodObject> {
   meta: AssetMeta;
@@ -99,6 +109,7 @@ export interface AssetModule<S extends z.AnyZodObject = z.AnyZodObject> {
   default: ComponentType<any>;
   video?: VideoConfig;
   scene?: SceneConfig;
+  widget?: WidgetConfig;
 }
 
 export interface DropInfo {

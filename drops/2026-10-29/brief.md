@@ -20,3 +20,4 @@
 - Video "Product Launch" (launch film, 16:9, 8 s): bar 1 — 3·2·1 on beats with rings, streaks converge; downbeat bar 2 — flash + shockwave + streak burst, title sweeps in; then tagline words, CTA pops on beat; bar 3 — glint + underline; dust throughout; fade.
 - Video "Storm Title" (YouTube channel intro, 16:9, 6 s): rain in the dark → beat 3 lightning draws itself, double flicker lights the clouds, camera shake, title revealed in the flash; second distant strike + glint at bar 3.
 - Video "Birthday Wish" (CRM greeting sent to users, 9:16 story, 8 s): greeting rises, cannons fire on beat 3 as the name sweeps in; confetti arcs to the top and drifts down; message words, signature; second smaller burst at bar 3.
+- Widget "Hourly Forecast" (home screen): Stormcast's own number, the temperature. Strip = 24 hours of rain. Scene = a lake house; scrubbing changes the daylight, the rain and the cabin lamps. Rain / storm / snow / clear.

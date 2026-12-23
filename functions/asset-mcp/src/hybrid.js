@@ -10,6 +10,7 @@ const KIND_WORDS = {
   icon: 'icon', icons: 'icon', sticker: 'sticker', stickers: 'sticker', doodle: 'sticker',
   icon3d: 'icon3d', '3d': 'icon3d', card: 'card3d', cards: 'card3d', card3d: 'card3d',
   banner: 'banner', banners: 'banner', video: 'video', videos: 'video', scene: 'scene', scenes: 'scene',
+  widget: 'widget', widgets: 'widget',
 };
 
 /** Lowercased search tokens: deduped, stop words dropped, at most 6. */

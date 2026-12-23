@@ -5,10 +5,10 @@
 # day's latest kit instead.
 # Used by .github/workflows/daily.yml and by `scripts/test-local.sh --generate`.
 #
-# Env: DATE, THEME, ICONS, ICONS3D, BANNERS, VIDEOS (see scripts/prepare-drop.ts),
+# Env: DATE, THEME, ICONS, ICONS3D, BANNERS, VIDEOS, WIDGETS… (see scripts/prepare-drop.ts),
 #      MAX_TURNS (default 300), RENDER=1 to also batch-render full-res files locally
 #      (the site renders everything on demand, so CI skips this), RENDER_FLAGS,
-#      CLAUDE_MODEL (default claude-opus-5-5).
+#      CLAUDE_MODEL (default claude-opus-5-6).
 set -Eeuo pipefail
 # Never fail silently: name the line and command that stopped the run.
 trap 'echo "✗ generate.sh failed at line $LINENO: $BASH_COMMAND" >&2' ERR
@@ -35,7 +35,7 @@ echo "→ claude -p generating drops/$DATE ($MODE) …"
 # Edit(...) rules cover every file-writing tool. Claude may render stills and read
 # the contact sheets (review/ is gitignored), use skills and read Remotion docs.
 claude -p "$(cat .daily/prompt.md)" \
-  --model "${CLAUDE_MODEL:-claude-opus-5-5}" \
+  --model "${CLAUDE_MODEL:-claude-opus-5-6}" \
   --allowedTools "Read,Glob,Grep,Skill,Edit(drops/$DATE/**),Bash(pnpm validate:*),Bash(pnpm stills:*),WebFetch(domain:www.remotion.dev)" \
   --max-turns "${MAX_TURNS:-300}" \
   --output-format text | tee .daily/claude.log

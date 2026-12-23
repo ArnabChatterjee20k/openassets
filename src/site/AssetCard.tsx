@@ -77,6 +77,18 @@ function LivePreview({ id, mod, hover }: { id: string; mod: AssetModule; hover: 
     return <SceneView Component={mod.default} params={params} time={hover ? undefined : 0} />;
   }
 
+  if (kind === 'widget') {
+    // Rest on the first frame; play and scrub while hovered. The backdrop fills the 4:3 box.
+    const { width, height } = mod.widget!;
+    return (
+      <div className="fill widget-fill" style={{ background: String(params.backdrop) }}>
+        <div style={{ height: '100%', maxWidth: '100%', aspectRatio: `${width} / ${height}` }}>
+          <AssetView mod={mod} params={params} opts={{ time: hover ? undefined : 0, interactive: hover }} />
+        </div>
+      </div>
+    );
+  }
+
   if (kind === 'video') {
     const v = mod.video!;
     const common = {

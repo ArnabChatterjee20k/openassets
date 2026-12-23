@@ -1,15 +1,15 @@
 # OpenAssets
 
-A library of parametric, editable assets (SVG icons, 3D icons, banners, video templates). `claude -p` in GitHub Actions generates a new themed kit three times a day, each from a different idea (`drops/<day>`, `drops/<day>-2`, `drops/<day>-3`). The site (Vite + React, GitHub Pages) shows a gallery and an editor that is auto-generated from each asset's schema.
+A library of parametric, editable assets (SVG icons, 3D icons, banners, video templates, pixel widgets). `claude -p` in GitHub Actions generates a new themed kit three times a day, each from a different idea (`drops/<day>`, `drops/<day>-2`, `drops/<day>-3`). The site (Vite + React, GitHub Pages) shows a gallery and an editor that is auto-generated from each asset's schema.
 
 ## Asset contract
 
-Each asset lives at `drops/<YYYY-MM-DD>/<kind-dir>/<slug>/index.tsx`, where kind-dir is one of `icons`, `stickers`, `icons3d`, `cards3d`, `banners`, `videos` or `scenes`. The slug is kebab-case. Each drop also has a `drops/<date>/drop.json` with `{ date, theme, description, palette }`.
+Each asset lives at `drops/<YYYY-MM-DD>/<kind-dir>/<slug>/index.tsx`, where kind-dir is one of `icons`, `stickers`, `icons3d`, `cards3d`, `banners`, `videos`, `scenes` or `widgets`. The slug is kebab-case. Each drop also has a `drops/<date>/drop.json` with `{ date, theme, description, palette }`.
 
 Every asset module exports:
 
 ```tsx
-export const meta: AssetMeta = { kind: 'icon' | 'icon3d' | 'banner' | 'video', name, description, tags, category? };
+export const meta: AssetMeta = { kind: 'icon' | 'icon3d' | 'banner' | 'video' | 'widget' /* … */, name, description, tags, category? };
 export const schema = z.object({ ... });      // every field has .default()
 export const variants: Record<string, Partial<z.input<typeof schema>>> = { ... }; // ≥ 2
 export default function Asset(props) { ... }
@@ -27,6 +27,7 @@ export const video: VideoConfig = { width, height, fps, durationInFrames }; // v
   - **banner:** props also include `width` and `height`. Render a full-bleed element of exactly that size and scale everything from it.
   - **video:** a Remotion component, with `meta.category` set to one of `VIDEO_CATEGORIES` in `src/lib/types.ts`.
   - **scene:** one root `<svg viewBox>` isometric illustration animated with SMIL only, built with `@/kit` iso helpers. `export const scene = { width, height, loop }` is required, and every SMIL `dur` must divide `loop`.
+  - **widget:** a dithered pixel-art live card. A hero number and a strip you can scrub are optional: add them only when the product has a figure or timeline worth showing, and give each part (title, number, strip) its `widgetParts` switch so it can be taken off. Render one `<PixelWidget>` from `@/kit`, with a schema built on `ditherSchema({...})` and `export const widget = { width, height, loop }`. Everything on it comes from the kit's own product (an order's ETA, a queue, a streak). Weather is only for weather products.
 - Allowed imports are `react`, `three`, `@react-three/fiber`, `@react-three/drei`, `remotion`, `zod`, `@/lib/params`, `@/lib/fonts`, `@/lib/types`, `@/lib/palettes`, `@/kit`, `@phosphor-icons/react/ssr`, and relative files inside the asset folder. These are banned: network access, `eval`, dynamic `import()`, storage APIs, `dangerouslySetInnerHTML` and external URLs. Generated code runs in visitors' browsers.
 
 ## Commands
@@ -43,4 +44,4 @@ export const video: VideoConfig = { width, height, fps, durationInFrames }; // v
 - `./scripts/regenerate.sh <date>/<kind>/<slug> "note"`: redo one asset through claude -p and the review loop.
 - `pnpm index [--dry-run]`: syncs assets into the Appwrite VectorsDB index behind the MCP server in `functions/asset-mcp` (the `index` job in `daily.yml` runs it after each drop is committed).
 
-Before creating or editing assets, load the **asset-craft** skill (`.claude/skills/asset-craft/`): it has the quality bar and the mandatory `pnpm stills` review loop. Remotion skills live alongside it. Shared craft components (easing, backdrop, grain, streaks, title reveals, dust) are in `@/kit`. `drops/2026-10-29/` is the reference drop.
+Before creating or editing assets, load the **asset-craft** skill (`.claude/skills/asset-craft/`): it has the quality bar and the mandatory `pnpm stills` review loop. Remotion skills live alongside it. Shared craft components (easing, backdrop, grain, streaks, title reveals, dust) are in `@/kit`. `drops/2026-10-29/` is the reference drop; `drops/2026-12-22-3/widgets/order-tracker` is the second reference for widgets.

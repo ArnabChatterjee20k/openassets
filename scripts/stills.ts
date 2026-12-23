@@ -130,6 +130,17 @@ async function browserStills(a: LoadedAsset, dir: string): Promise<Tile[]> {
       for (const t of times) {
         shots.push({ variant: v, q: { variant: v, t: String(t) }, vp: { width: sc.width, height: sc.height }, label: `${v} · t=${t}s` });
       }
+    } else if (a.kind === 'widget') {
+      const wd = a.mod.widget!;
+      const vp = { width: wd.width, height: wd.height };
+      // Rest and mid-loop for every variant, then the strip scrubbed to both ends and between.
+      for (const k of v === 'default' ? [0, 0.25, 0.5, 0.75] : [0, 0.51]) {
+        const t = String(+(k * wd.loop).toFixed(2));
+        shots.push({ variant: v, q: { variant: v, t }, vp, label: `${v} · t=${t}s` });
+      }
+      for (const slot of v === 'default' ? ['0', '0.35', '0.85', '1'] : ['0.1']) {
+        shots.push({ variant: v, q: { variant: v, t: '0', slot }, vp, label: `${v} · scrubbed to ${Math.round(Number(slot) * 100)}%` });
+      }
     } else if (a.kind === 'card3d') {
       for (const t of v === 'default' ? ['0', '0.6', '1.2', '2.2', '3.2'] : ['0']) {
         shots.push({ variant: v, q: { variant: v, t }, vp: CARD3D_SIZE, label: `${v} · t=${t}s` });
