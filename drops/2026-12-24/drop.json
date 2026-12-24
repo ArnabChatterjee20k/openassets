@@ -1,0 +1,18 @@
+{
+  "date": "2026-12-24",
+  "theme": "Vacancy Travel Booking Kit",
+  "description": "Kit for Vacancy, a trip-planner app styled like a 1950s motel sign: app icons, doodle stickers, a 3D suitcase, feature cards, a Palm Springs banner, a fare-tracking film, a bon-voyage story, an animated suitcase scene and a packing countdown widget.",
+  "palette": [
+    "#F4E9D8",
+    "#E6D3B3",
+    "#2E2A24",
+    "#D96C3D",
+    "#2C7873",
+    "#E9B44C"
+  ],
+  "direction": {
+    "palette": "Mid-century",
+    "fonts": "Disco night"
+  },
+  "idea": "Travel Booking"
+}
