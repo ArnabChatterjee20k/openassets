@@ -1,0 +1,18 @@
+{
+  "date": "2026-12-24-2",
+  "theme": "Latchlight Real Estate Listing Kit",
+  "description": "Kit for Latchlight Homes, an agency that lists houses at dusk with the lamps on: listing-app icons, doodle stickers, a 3D house, feature cards, a just-listed banner, an announcement film, an open-house countdown, an animated dollhouse tour and a live open-house widget.",
+  "palette": [
+    "#2B1B2E",
+    "#45293F",
+    "#FFE9D6",
+    "#FF8E5E",
+    "#E5487A",
+    "#FFD27F"
+  ],
+  "direction": {
+    "palette": "Desert Dusk",
+    "fonts": "Neon street"
+  },
+  "idea": "Real Estate Listing"
+}
