@@ -1,0 +1,18 @@
+{
+  "date": "2026-12-25",
+  "theme": "Unknot Help Desk Kit",
+  "description": "Kit for Unknot, a help desk that turns tangled questions into straight answers: support UI icons, doodle stickers, a 3D chat bubble, feature cards, a help-center hero, a half-price promo, a customer quote video, an animated untangling machine and a live queue widget.",
+  "palette": [
+    "#FFF6E9",
+    "#FFE3D3",
+    "#1A1A2E",
+    "#FF6F91",
+    "#00B3A4",
+    "#FFC93C"
+  ],
+  "direction": {
+    "palette": "Memphis",
+    "fonts": "Mecha HUD"
+  },
+  "idea": "Customer Support Center"
+}
