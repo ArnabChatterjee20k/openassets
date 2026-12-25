@@ -1,0 +1,18 @@
+{
+  "date": "2026-12-25-2",
+  "theme": "Tondo Wallet & Mint Kit",
+  "description": "Kit for Tondo, a self-custody crypto wallet with a mint page for round onchain art: wallet UI icons, doodle stickers, a 3D token, feature cards, a mint banner, a mint-night invite, a holder thank-you, a three-chain scene and a live mint widget.",
+  "palette": [
+    "#F2EBDD",
+    "#E4D9C4",
+    "#111111",
+    "#D9381E",
+    "#1D4E9E",
+    "#F2B90F"
+  ],
+  "direction": {
+    "palette": "Bauhaus",
+    "fonts": "70s sunshine"
+  },
+  "idea": "Crypto & Web3 Dapp"
+}
