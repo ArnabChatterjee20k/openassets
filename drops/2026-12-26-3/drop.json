@@ -1,0 +1,18 @@
+{
+  "date": "2026-12-26-3",
+  "theme": "Crimp Security Product Kit",
+  "description": "Launch kit for Crimp, which finds leaked API keys and seals them in seconds: security UI icons, doodle stickers, a 3D crown-cap padlock, feature cards, a trust banner, an announcement film, a password shut-off countdown, a bottling-line scene and a night-watch widget.",
+  "palette": [
+    "#2A0A10",
+    "#3F1019",
+    "#FFE8E0",
+    "#E3173E",
+    "#F5C6AA",
+    "#F7B32B"
+  ],
+  "direction": {
+    "palette": "Cherry Cola",
+    "fonts": "Y2K tech"
+  },
+  "idea": "Security Product"
+}
