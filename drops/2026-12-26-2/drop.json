@@ -1,0 +1,18 @@
+{
+  "date": "2026-12-26-2",
+  "theme": "Tallow Mobile Game Launch Kit",
+  "description": "Launch kit for Tallow, an indie phone game where you are a candle robbing a dark vault: game UI icons, doodle stickers, a 3D treasure chest, feature cards, a store banner, a light-engine trailer, a New Year card for players, a vault-in-a-phone scene and a best-run widget.",
+  "palette": [
+    "#0D0D0F",
+    "#1C1C20",
+    "#F3EDE2",
+    "#C9A45C",
+    "#6E6A62",
+    "#E8D9B5"
+  ],
+  "direction": {
+    "palette": "Ink & Gold",
+    "fonts": "Activist"
+  },
+  "idea": "Mobile Game Launch"
+}

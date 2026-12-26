@@ -1,0 +1,45 @@
+// Melting type. The sliver of each letter that touches the baseline is stretched
+// straight down, then cut into drip shapes. Drips therefore only ever grow out of
+// real strokes, whatever the text or font.
+import type { CSSProperties } from 'react';
+import { rand } from '@/kit';
+
+/** Drip outlines hanging from `y0`: a fillet, a thin waist and a round bead at the end. */
+function dripPath(count: number, size: number, y0: number, amount: number, seed: number) {
+  let d = '';
+  let x = size * 0.16;
+  for (let i = 0; i < count; i++) {
+    const r = (k: number) => rand(seed * 17.3 + i * 5.7 + k * 2.1);
+    const big = r(1) > 0.6;
+    const len = size * (big ? 0.24 + r(2) * 0.2 : 0.07 + r(2) * 0.1) * amount;
+    const w = size * (0.05 + r(3) * 0.022) * (big ? 1 : 0.85);
+    const end = y0 + len;
+    const n = (v: number) => v.toFixed(1);
+    d += `M${n(x - w * 2)} ${n(y0 - size * 0.05)} L${n(x + w * 2)} ${n(y0 - size * 0.05)} L${n(x + w * 2)} ${n(y0)} Q${n(x + w * 0.8)} ${n(y0 + len * 0.12)} ${n(x + w * 0.72)} ${n(y0 + len * 0.5)} L${n(x + w)} ${n(end - w)} A${n(w)} ${n(w)} 0 0 1 ${n(x - w)} ${n(end - w)} L${n(x - w * 0.72)} ${n(y0 + len * 0.5)} Q${n(x - w * 0.8)} ${n(y0 + len * 0.12)} ${n(x - w * 2)} ${n(y0)} Z `;
+    x += size * (0.24 + r(4) * 0.2);
+  }
+  return d;
+}
+
+export function WaxText({ text, size, lineHeight, color, amount, seed = 1, baseline = 0.86, style }: { text: string; size: number; lineHeight: number; color: string; amount: number; seed?: number; baseline?: number; style?: CSSProperties }) {
+  const box = size * lineHeight;
+  // Baseline of the letters inside the line box.
+  const base = box * 0.5 + size * (baseline - 0.5);
+  // A thin sliver doubled five times: thin enough that slanted strokes don't show steps.
+  // The slice is twice as tall as the first step, because letters can end a little above the line.
+  const step = size * 0.018;
+  const band = step * 2.4;
+  const shifts = [1, 1.9, 3.7, 7, 8].map((k) => `drop-shadow(0 ${(step * k).toFixed(1)}px 0 ${color})`).join(' ');
+  return (
+    <span style={{ position: 'relative', display: 'block', width: 'max-content', whiteSpace: 'pre', color, ...style }}>
+      {text}
+      {amount > 0.02 && (
+        <span aria-hidden style={{ position: 'absolute', left: 0, top: 0, clipPath: `path("${dripPath(Math.ceil(text.length * 4), size, base - 1, amount, seed)}")` }}>
+          <span style={{ display: 'block', filter: shifts }}>
+            <span style={{ display: 'block', clipPath: `path("M-20 ${base - band} H${size * text.length * 1.4} V${base} H-20 Z")` }}>{text}</span>
+          </span>
+        </span>
+      )}
+    </span>
+  );
+}
