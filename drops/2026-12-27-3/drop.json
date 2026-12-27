@@ -1,0 +1,18 @@
+{
+  "date": "2026-12-27-3",
+  "theme": "Gloam AI Assistant Kit",
+  "description": "Launch kit for an AI assistant that finishes your day after you log off, painted as a setting sun whose reflection is lines of text: product icons, doodle stickers, a living 3D orb, feature cards, a handoff banner, a product intro film, a one-million milestone story, a night-ferry scene and a ride-home widget.",
+  "palette": [
+    "#FFEDE1",
+    "#FFD3C2",
+    "#3D0E2A",
+    "#FF4F6D",
+    "#7B2CBF",
+    "#FFB627"
+  ],
+  "direction": {
+    "palette": "Sunset Sorbet",
+    "fonts": "Art school"
+  },
+  "idea": "AI Assistant Product"
+}
