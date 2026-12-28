@@ -1,0 +1,18 @@
+{
+  "date": "2026-12-28-2",
+  "theme": "Dado Holiday Plans Campaign Kit",
+  "description": "Seasonal campaign for Dado, a maker of flat-pack gifts, drafted as cyanotype holiday plans: shop icons, doodles, an exploded 3D ornament, feature cards, a 25% off banner, a product spec film, a holiday card, a gift-assembly line scene and a December countdown widget.",
+  "palette": [
+    "#0F4491",
+    "#1857AE",
+    "#EAF2FF",
+    "#F7FAFF",
+    "#8FC1F5",
+    "#FFD91A"
+  ],
+  "direction": {
+    "palette": "Blueprint",
+    "fonts": "Civic signage"
+  },
+  "idea": "Holiday Season Campaign"
+}
