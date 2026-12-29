@@ -1,0 +1,18 @@
+{
+  "date": "2026-12-29",
+  "theme": "Stecco Productivity App Kit",
+  "description": "Kit for Stecco, a daily planner that freezes three tasks into one ice pop and melts whatever is left at midnight: app icons, doodles, a 3D checklist pop, feature cards, an onboarding banner, a feature announcement, a launch countdown, an isometric scene and a widget.",
+  "palette": [
+    "#FFEDE1",
+    "#FFD3C2",
+    "#3D0E2A",
+    "#FF4F6D",
+    "#7B2CBF",
+    "#FFB627"
+  ],
+  "direction": {
+    "palette": "Sunset Sorbet",
+    "fonts": "Bookish"
+  },
+  "idea": "Productivity App"
+}
