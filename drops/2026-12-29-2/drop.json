@@ -1,0 +1,7 @@
+{
+  "date": "2026-12-29-2",
+  "theme": "Unsquint Optician Kit",
+  "description": "Kit for Unsquint, an independent optician running a Second Pair Week: booking-app icons, doodles, 3D signal-red frames, service cards, an eye-chart banner, a promo, a customer quote, a town seen through giant glasses and an eye-break widget.",
+  "palette": ["#F5F5F0", "#E6E6E1", "#0A0A0A", "#E3000F", "#8C8C88"],
+  "direction": { "palette": "Swiss", "fonts": "Editorial luxe" }
+}
