@@ -1,0 +1,7 @@
+{
+  "date": "2026-12-30-3",
+  "theme": "Hotfoot Heat Network Kit",
+  "description": "Opening kit for Hotfoot, a city heat network that pipes a glassworks' spare heat to 2,140 homes and is signed like a transit line: app icons, street doodles, a 3D valve, service cards, an opening-day banner, an engineer lower third, a launch film, a lit-up network scene and a heat-use widget.",
+  "palette": ["#1A0A06", "#2E120B", "#FFEDE0", "#FF4D00", "#FFB000", "#FF2E63", "#7A2A16"],
+  "direction": { "palette": "Lava", "fonts": "Civic signage" }
+}
