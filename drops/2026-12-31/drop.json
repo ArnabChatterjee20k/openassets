@@ -1,0 +1,7 @@
+{
+  "date": "2026-12-31",
+  "theme": "Corduroy Ski Trail Kit",
+  "description": "Launch kit for Corduroy, an app that turns a snow groomer's night shift into a live map of freshly groomed cross-country trails: app icons, winter doodles, a 3D groomer, feature cards, a launch banner, a feature film, a New Year card for club members, a night-shift scene and a grooming widget.",
+  "palette": ["#E9EEF1", "#D3DDE3", "#17242E", "#2F6F8F", "#A7C4D4", "#E4572E"],
+  "direction": { "palette": "Nordic Frost", "fonts": "Disco night" }
+}
