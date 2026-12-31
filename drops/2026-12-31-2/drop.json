@@ -1,0 +1,7 @@
+{
+  "date": "2026-12-31-2",
+  "theme": "Late Load Launderette Kit",
+  "description": "Opening kit for Late Load, a neighbourhood launderette that never closes: app icons, laundry doodles, a living 3D washer, service cards, a first-wash-free banner, an open-all-night story, an opening countdown, an isometric night room and a wash-timer widget.",
+  "palette": ["#E9E3F5", "#D6CCEC", "#231942", "#5E4AE3", "#F49CBB", "#2EC4B6"],
+  "direction": { "palette": "Lilac Haze", "fonts": "Neon street" }
+}
