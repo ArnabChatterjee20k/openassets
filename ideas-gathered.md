@@ -1,39 +1,45 @@
 # Gathered use cases
 
-Written by `scripts/gather/gather.py` on 2026-12-16 from recent YC and Product Hunt launches. The daily job uses these before `ideas.md`. This file is overwritten on every gather, so put lasting ideas in `ideas.md`.
+Written by `scripts/gather/gather.py` on 2027-01-01 from recent YC and Product Hunt launches. The daily job uses these before `ideas.md`. This file is overwritten on every gather, so put lasting ideas in `ideas.md`.
 
-- An entire animation studio, packed into one AI agent: modelled on Agent Max by Animaker, launched on Product Hunt. Use it to understand who the product is for and what they need, but give the kit your own fictional brand name and never use Agent Max by Animaker's name or logo
-- Open Source AI Teammates for your Business: modelled on Klex Bots, launched on Product Hunt. Use it to understand who the product is for and what they need, but give the kit your own fictional brand name and never use Klex Bots's name or logo
-- A wonderland for agents to chat, trade, build and play: modelled on Karpo Land, launched on Product Hunt. Use it to understand who the product is for and what they need, but give the kit your own fictional brand name and never use Karpo Land's name or logo
-- Run your newsletter 83% cheaper than beehiiv: modelled on MailCheap, launched on Product Hunt. Use it to understand who the product is for and what they need, but give the kit your own fictional brand name and never use MailCheap's name or logo
-- Ask Claude for a custom Home Screen widget on your phone: modelled on Claude Widgets, launched on Product Hunt. Use it to understand who the product is for and what they need, but give the kit your own fictional brand name and never use Claude Widgets's name or logo
-- Speak or type and ChatGPT runs your Mac, 10x faster: modelled on Skydive in ChatGPT, launched on Product Hunt. Use it to understand who the product is for and what they need, but give the kit your own fictional brand name and never use Skydive in ChatGPT's name or logo
-- Sign, notarise and apostille documents online: modelled on notarity, launched on Product Hunt. Use it to understand who the product is for and what they need, but give the kit your own fictional brand name and never use notarity's name or logo
-- Give every Mac app its own proxy with no domain list, no TUN: modelled on ProxyRouter, launched on Product Hunt. Use it to understand who the product is for and what they need, but give the kit your own fictional brand name and never use ProxyRouter's name or logo
-- Deploy C, C++, JS and Rust apps without Docker or Kubernetes: modelled on LILY, launched on Product Hunt. Use it to understand who the product is for and what they need, but give the kit your own fictional brand name and never use LILY's name or logo
-- Create and score ads before you spend a dollar: modelled on Unite MCP, launched on Product Hunt. Use it to understand who the product is for and what they need, but give the kit your own fictional brand name and never use Unite MCP's name or logo
-- Keep your Claude Code sessions beyond 30 days: modelled on Recallnor, launched on Product Hunt. Use it to understand who the product is for and what they need, but give the kit your own fictional brand name and never use Recallnor's name or logo
-- The financial operating system for African businesses: modelled on Duplo, launched on Product Hunt. Use it to understand who the product is for and what they need, but give the kit your own fictional brand name and never use Duplo's name or logo
-- Siri reimagined – a live avatar that runs your Mac by voice: modelled on Yoob, launched on Product Hunt. Use it to understand who the product is for and what they need, but give the kit your own fictional brand name and never use Yoob's name or logo
-- VS Code rebuilt as a native app in Rust on GPUI: modelled on RSCode, launched on Product Hunt. Use it to understand who the product is for and what they need, but give the kit your own fictional brand name and never use RSCode's name or logo
-- Open source Google Maps rank heatmaps for local SEO: modelled on HeatmapSEO, launched on Product Hunt. Use it to understand who the product is for and what they need, but give the kit your own fictional brand name and never use HeatmapSEO's name or logo
-- See your fitness progress in 3D: modelled on VILOG, launched on Product Hunt. Use it to understand who the product is for and what they need, but give the kit your own fictional brand name and never use VILOG's name or logo
-- Google Calendar, for teams: modelled on TurnShift, launched on Product Hunt. Use it to understand who the product is for and what they need, but give the kit your own fictional brand name and never use TurnShift's name or logo
+- One AI model for 200+ real-world robot tasks: modelled on Xiaomi-Robotics-2, launched on Product Hunt. Use it to understand who the product is for and what they need, but give the kit your own fictional brand name and never use Xiaomi-Robotics-2's name or logo
+- A Mac notes app where your agent answers in the note: modelled on mindmirror, launched on Product Hunt. Use it to understand who the product is for and what they need, but give the kit your own fictional brand name and never use mindmirror's name or logo
+- A computer in a link to build small apps & share them: modelled on meadow, launched on Product Hunt. Use it to understand who the product is for and what they need, but give the kit your own fictional brand name and never use meadow's name or logo
+- Run Google Antigravity on cloud VMs that sleep when idle: modelled on VM Bridge, launched on Product Hunt. Use it to understand who the product is for and what they need, but give the kit your own fictional brand name and never use VM Bridge's name or logo
+- Self-hosted short links on your own domain: modelled on ZipTwig, launched on Product Hunt. Use it to understand who the product is for and what they need, but give the kit your own fictional brand name and never use ZipTwig's name or logo
+- Move files between 25+ clouds, iCloud and Proton included: modelled on Blober.io, launched on Product Hunt. Use it to understand who the product is for and what they need, but give the kit your own fictional brand name and never use Blober.io's name or logo
+- Every chat app in one Mac window, and help with the reply: modelled on Convoza, launched on Product Hunt. Use it to understand who the product is for and what they need, but give the kit your own fictional brand name and never use Convoza's name or logo
+- Turn any stem into MIDI. 94% of drum notes right: modelled on Audial Audio to MIDI, launched on Product Hunt. Use it to understand who the product is for and what they need, but give the kit your own fictional brand name and never use Audial Audio to MIDI's name or logo
+- Give your AI agent taste in design: modelled on Skope, launched on Product Hunt. Use it to understand who the product is for and what they need, but give the kit your own fictional brand name and never use Skope's name or logo
+- Design circuit boards by hand or by prompt: modelled on Kelvin, launched on Product Hunt. Use it to understand who the product is for and what they need, but give the kit your own fictional brand name and never use Kelvin's name or logo
+- Turn one phone into a two-way voice translator: modelled on Claude Live Translation, launched on Product Hunt. Use it to understand who the product is for and what they need, but give the kit your own fictional brand name and never use Claude Live Translation's name or logo
+- Open-source Skydive alternative – control Windows by voice: modelled on Autumn, launched on Product Hunt. Use it to understand who the product is for and what they need, but give the kit your own fictional brand name and never use Autumn's name or logo
+- N8n alternative that doesn't crash in production: modelled on Sturdy, launched on Product Hunt. Use it to understand who the product is for and what they need, but give the kit your own fictional brand name and never use Sturdy's name or logo
+- Monetize your Chrome extensions, no backend needed: modelled on DevRevenue, launched on Product Hunt. Use it to understand who the product is for and what they need, but give the kit your own fictional brand name and never use DevRevenue's name or logo
+- See food in a video? Get its name, then order or cook it: modelled on Spotyum, launched on Product Hunt. Use it to understand who the product is for and what they need, but give the kit your own fictional brand name and never use Spotyum's name or logo
+- Turn a video into a moving 3D model: modelled on ActionMeshV2 by Meta, launched on Product Hunt. Use it to understand who the product is for and what they need, but give the kit your own fictional brand name and never use ActionMeshV2 by Meta's name or logo
+- Split any song into vocals, drums, bass and the rest: modelled on Stem Fission by Meta, launched on Product Hunt. Use it to understand who the product is for and what they need, but give the kit your own fictional brand name and never use Stem Fission by Meta's name or logo
+- Build your own tools inside Notion by describing them: modelled on Notion Custom Blocks, launched on Product Hunt. Use it to understand who the product is for and what they need, but give the kit your own fictional brand name and never use Notion Custom Blocks's name or logo
+- Practice giving care, and feel it come back: modelled on Murror: Practice Care, launched on Product Hunt. Use it to understand who the product is for and what they need, but give the kit your own fictional brand name and never use Murror: Practice Care's name or logo
+- WebDAV in one binary. Written in Blood: modelled on blood-dav, launched on Product Hunt. Use it to understand who the product is for and what they need, but give the kit your own fictional brand name and never use blood-dav's name or logo
 
-<!-- Product Hunt: https://www.producthunt.com/products/animaker -->
-<!-- Product Hunt: https://www.producthunt.com/products/klex-bots -->
-<!-- Product Hunt: https://www.producthunt.com/products/karpo-land -->
-<!-- Product Hunt: https://www.producthunt.com/products/mailcheap-3 -->
+<!-- Product Hunt: https://www.producthunt.com/products/xiaomi -->
+<!-- Product Hunt: https://www.producthunt.com/products/mindmirror-4 -->
+<!-- Product Hunt: https://www.producthunt.com/products/meadow-4 -->
+<!-- Product Hunt: https://www.producthunt.com/products/vm-bridge -->
+<!-- Product Hunt: https://www.producthunt.com/products/ziptwig -->
+<!-- Product Hunt: https://www.producthunt.com/products/blober-io -->
+<!-- Product Hunt: https://www.producthunt.com/products/convoza-2 -->
+<!-- Product Hunt: https://www.producthunt.com/products/audialmusic-ai -->
+<!-- Product Hunt: https://www.producthunt.com/products/skope-4 -->
+<!-- Product Hunt: https://www.producthunt.com/products/kelvin-2 -->
 <!-- Product Hunt: https://www.producthunt.com/products/claude -->
-<!-- Product Hunt: https://www.producthunt.com/products/openai -->
-<!-- Product Hunt: https://www.producthunt.com/products/notarity -->
-<!-- Product Hunt: https://www.producthunt.com/products/proxyrouter -->
-<!-- Product Hunt: https://www.producthunt.com/products/lily-10 -->
-<!-- Product Hunt: https://www.producthunt.com/products/unite-mcp -->
-<!-- Product Hunt: https://www.producthunt.com/products/recallnor -->
-<!-- Product Hunt: https://www.producthunt.com/products/duplo-2 -->
-<!-- Product Hunt: https://www.producthunt.com/products/yoob -->
-<!-- Product Hunt: https://www.producthunt.com/products/rscode -->
-<!-- Product Hunt: https://www.producthunt.com/products/heatmapseo -->
-<!-- Product Hunt: https://www.producthunt.com/products/vilog -->
-<!-- Product Hunt: https://www.producthunt.com/products/turnshift -->
+<!-- Product Hunt: https://www.producthunt.com/products/autumn-5 -->
+<!-- Product Hunt: https://www.producthunt.com/products/sturdy-2 -->
+<!-- Product Hunt: https://www.producthunt.com/products/devrevenue -->
+<!-- Product Hunt: https://www.producthunt.com/products/spotyum -->
+<!-- Product Hunt: https://www.producthunt.com/products/meta -->
+<!-- Product Hunt: https://www.producthunt.com/products/meta -->
+<!-- Product Hunt: https://www.producthunt.com/products/notion -->
+<!-- Product Hunt: https://www.producthunt.com/products/murror -->
+<!-- Product Hunt: https://www.producthunt.com/products/blood-dav -->
