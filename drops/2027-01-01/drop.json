@@ -1,0 +1,7 @@
+{
+  "date": "2027-01-01",
+  "theme": "Blinked Photo Sticker Booth Kit",
+  "description": "Kit for Blinked, a walk-in photo-sticker booth where the retake is free if anyone blinks: kiosk icons, a doodle pack, a winking 3D booth, feature cards, a banner, a two-for-one Tuesday story, a customer-quote post, an isometric sticker machine and a queue widget.",
+  "palette": ["#FDF3F8", "#F7DDEB", "#3A1F4A", "#FF6FAE", "#8A7BFF", "#4FD1C5"],
+  "direction": { "palette": "Candy", "fonts": "Terminal" }
+}
