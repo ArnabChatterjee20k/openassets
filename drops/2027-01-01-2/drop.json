@@ -1,0 +1,18 @@
+{
+  "date": "2027-01-01-2",
+  "theme": "Dab Hand Robot Model Kit",
+  "description": "Launch kit for Dab Hand, one AI model that drives any robot arm through 214 everyday jobs: fleet-app icons, doodles, a 3D robot hand, job-pack cards, a launch banner, an event invite, a thank-you to demo teachers, a museum-of-chores scene and a practice widget.",
+  "palette": [
+    "#0D1B1E",
+    "#16302F",
+    "#F1F3E4",
+    "#D4FF3A",
+    "#3FA7A0",
+    "#FF5A36"
+  ],
+  "direction": {
+    "palette": "Storm Teal",
+    "fonts": "Gallery"
+  },
+  "idea": "One AI model for 200+ real-world robot tasks"
+}
