@@ -3,9 +3,10 @@ import { describeFields } from '@/lib/params';
 import { BANNER_SIZES, KIND_LABELS, resolveParams, variantNames, type AssetModule } from '@/lib/types';
 import { AssetView } from '@/renderers/AssetView';
 import type { Angle, MotionMode, SceneHandle } from '@/renderers/Scene3D';
-import { canvasToPng, download, iconSvg, nodeToPng, sceneToGlb, slugify, svgToPng } from '@/renderers/export';
+import { canvasToPng, download as saveFile, iconSvg, nodeToPng, sceneToGlb, slugify, svgToPng } from '@/renderers/export';
 import { STICKER_LOOP } from '@/kit/sketch';
 import { ControlPanel } from '../editor/ControlPanel';
+import { canPick, pickingFor, sendPick } from '../picker';
 import { href, replaceQuery } from '../router';
 import { SaveButton } from '../SaveButton';
 import { useAsset } from '../useAsset';
@@ -45,6 +46,7 @@ function Editor({ id, mod, query }: { id: string; mod: AssetModule; query: URLSe
   const sceneRef = useRef<SceneHandle | null>(null);
   const [date, dir, slug] = id.split('/');
   const name = slugify(mod.meta.name);
+  const download = (file: Blob | string, filename: string) => (pickingFor ? sendPick(file, filename, { id, name: mod.meta.name }) : saveFile(file, filename));
 
   const sync = (v: string, vals: Record<string, unknown>) => {
     const base = resolveParams(mod, v);
@@ -302,11 +304,11 @@ function Editor({ id, mod, query }: { id: string; mod: AssetModule; query: URLSe
         <button className="ghost" onClick={() => pickVariant(variant)}>
           Reset to “{variant}”
         </button>
-        <h3>Export</h3>
+        <h3>{pickingFor ? 'Use this asset' : 'Export'}</h3>
         <div className="exports">
-          {exports.map((e, i) => (
+          {(pickingFor ? exports.filter((e) => canPick(e.label)) : exports).map((e, i) => (
             <button key={e.label} className={i === 0 ? 'primary' : ''} disabled={busy} onClick={() => e.run()}>
-              {e.label}
+              {pickingFor ? `Use ${e.label}` : e.label}
             </button>
           ))}
         </div>
