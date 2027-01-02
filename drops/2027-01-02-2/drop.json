@@ -1,0 +1,18 @@
+{
+  "date": "2027-01-02-2",
+  "theme": "Pipkin Small Apps Kit",
+  "description": "Launch kit for Pipkin, a small computer in a link where you build an app for the people you know and hand it over: toolbar icons, doodles, a clay 3D computer, app cards, an opening-day banner, a maker lower third, a launch film, a building-sized scene and a night-shelf widget.",
+  "palette": [
+    "#F1E4D3",
+    "#E5CDB2",
+    "#3B1F14",
+    "#C8553D",
+    "#4F6D58",
+    "#F2A541"
+  ],
+  "direction": {
+    "palette": "Terracotta",
+    "fonts": "Warm craft"
+  },
+  "idea": "A computer in a link to build small apps & share them"
+}
